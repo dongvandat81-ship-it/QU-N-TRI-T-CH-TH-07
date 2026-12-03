@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHÒNG THOÁT HIỂM & TÌM HIỂU CHỈ THỊ 07-CT/TW – SINH HOẠT CHI BỘ SỐ 12/2026</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #0d0f12;
+            --panel-bg: #161a22;
+            --accent-green: #00ff66;
+            --accent-red: #ff3333;
+            --accent-blue: #00ccff;
+            --accent-gold: #ffcc00;
+            --text-main: #f0f4f8;
+            --text-muted: #8a99ad;
+            --er-border-color: #2a313d;
+            --glow-green: 0 0 15px rgba(0, 255, 102, 0.4);
+            --glow-red: 0 0 15px rgba(255, 51, 51, 0.4);
+            --glow-blue: 0 0 15px rgba(0, 204, 255, 0.4);
+            
+            /* Tông màu trang trọng cho Sinh hoạt Chi bộ */
+            --primary-color: #991b1b;
+            --primary-dark: #7f1d1d;
+            --secondary-color: #eab308;
+            --background-color: #fffbf5;
+            --text-color: #1e293b;
+            --border-color: #cbd5e1;
+            --success-color: #10b981;
+            --danger-color: #dc2626;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        /* KHÓA BÔI ĐEN COPY VĂN BẢN CHỐNG GIAN LẬN */
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            -webkit-user-select: none; 
+            -moz-user-select: none; 
+            -ms-user-select: none; 
+            user-select: none; 
+        }
+        input[type="text"], input[type="number"] {
+            -webkit-user-select: auto;
+            -moz-user-select: auto;
+            -ms-user-select: auto;
+            user-select: auto;
+        }
+
+        body { margin: 0; padding: 0; overflow-x: hidden; }
+
+        /* ---------------------------------------------------
+           HỘP THOẠI THÔNG BÁO / XÁC NHẬN TÙY CHỈNH (MODAL)
+        ----------------------------------------------------- */
+        #custom-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(4px);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        #custom-modal-box {
+            background: #ffffff;
+            color: #1e293b;
+            font-family: 'Inter', sans-serif;
+            border-radius: 12px;
+            max-width: 440px;
+            width: 100%;
+            padding: 24px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+            border-top: 5px solid var(--primary-color);
+            animation: modalPop 0.18s ease-out;
+        }
+        @keyframes modalPop {
+            from { transform: scale(0.94); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        #custom-modal-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        #custom-modal-message {
+            font-size: 0.96rem;
+            line-height: 1.55;
+            color: #334155;
+            margin-bottom: 20px;
+            white-space: pre-line;
+        }
+        #custom-modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        .modal-btn {
+            padding: 10px 18px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+        .modal-btn:active { transform: scale(0.97); }
+        .modal-btn-cancel { background: #e2e8f0; color: #334155; }
+        .modal-btn-cancel:hover { background: #cbd5e1; }
+        .modal-btn-ok { background: var(--primary-color); color: #ffffff; }
+        .modal-btn-ok:hover { background: var(--primary-dark); }
+
+        /* ---------------------------------------------------
+           GIAI ĐOẠN 1: CSS PHÒNG THOÁT HIỂM (ESCAPE ROOM)
+        ----------------------------------------------------- */
+        #escape-room-wrapper {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(255, 204, 0, 0.05) 0px, transparent 50%),
+                radial-gradient(at 90% 80%, rgba(255, 51, 51, 0.05) 0px, transparent 50%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        #escape-room-wrapper::before {
+            content: " "; display: block; position: fixed; top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 9999; background-size: 100% 4px, 6px 100%; pointer-events: none; opacity: 0.35;
+        }
+
+        #escape-room-wrapper header { text-align: center; padding: 20px 12px; border-bottom: 2px solid var(--er-border-color); background-color: rgba(22, 26, 34, 0.85); backdrop-filter: blur(10px); box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5); z-index: 10; }
+        #escape-room-wrapper h1 { font-family: 'Orbitron', sans-serif; font-size: 1.85rem; font-weight: 900; letter-spacing: 1.5px; color: #ffffff; text-shadow: 0 0 10px rgba(255, 255, 255, 0.1), var(--glow-green); margin-bottom: 6px; }
+        #escape-room-wrapper h1 span { color: var(--accent-gold); }
+        #escape-room-wrapper .subtitle { font-family: 'Share Tech Mono', monospace; font-size: 0.92rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+        #escape-room-wrapper .dashboard { display: grid; grid-template-columns: 1fr 1fr 1fr; max-width: 1200px; margin: 15px auto; width: 95%; gap: 15px; text-align: center; }
+        #escape-room-wrapper .dash-card { background-color: var(--panel-bg); border: 1px solid var(--er-border-color); padding: 10px 15px; border-radius: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        #escape-room-wrapper .dash-label { font-family: 'Share Tech Mono', monospace; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 5px; }
+        #escape-room-wrapper .dash-value { font-family: 'Orbitron', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--accent-blue); }
+        #score-val { color: #ffcc00; text-shadow: 0 0 10px rgba(255, 204, 0, 0.3); }
+
+        #escape-room-wrapper #progress-container { width: 100%; height: 10px; background-color: #222a36; border-radius: 5px; overflow: hidden; border: 1px solid #3b485c; }
+        #escape-room-wrapper #progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-blue), var(--accent-green)); box-shadow: var(--glow-green); transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        #escape-room-wrapper main { flex: 1; max-width: 1200px; width: 95%; margin: 10px auto 40px auto; display: grid; grid-template-columns: 1.8fr 1.2fr; gap: 25px; }
+        @media (max-width: 900px) { #escape-room-wrapper main { grid-template-columns: 1fr; } #escape-room-wrapper .dashboard { grid-template-columns: 1fr; gap: 10px; } }
+
+        #escape-room-wrapper .workspace-panel { background-color: var(--panel-bg); border: 1px solid var(--er-border-color); border-radius: 12px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        #escape-room-wrapper .panel-title { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; font-weight: 700; border-bottom: 1px solid var(--er-border-color); padding-bottom: 10px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: 1px; }
+
+        #escape-room-wrapper .locks-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 25px; }
+        @media (max-width: 550px) { #escape-room-wrapper .locks-grid { grid-template-columns: 1fr; } }
+        #escape-room-wrapper .lock-card { background-color: rgba(13, 15, 18, 0.6); border: 1px solid var(--er-border-color); border-radius: 10px; padding: 15px; cursor: pointer; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 130px; }
+        #escape-room-wrapper .lock-card:hover { border-color: var(--accent-blue); transform: translateY(-2px); background-color: rgba(0, 204, 255, 0.02); }
+        #escape-room-wrapper .lock-card.active { border-color: var(--accent-blue); box-shadow: var(--glow-blue); background-color: rgba(0, 204, 255, 0.05); }
+        #escape-room-wrapper .lock-card.unlocked { border-color: var(--accent-green); box-shadow: var(--glow-green); background-color: rgba(0, 255, 102, 0.03); }
+
+        #escape-room-wrapper .lock-header { display: flex; justify-content: space-between; align-items: center; }
+        #escape-room-wrapper .lock-name { font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 0.95rem; color: #ffffff; }
+        #escape-room-wrapper .lock-status-badge { font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; }
+        #escape-room-wrapper .status-locked { background-color: rgba(255, 51, 51, 0.15); color: var(--accent-red); border: 1px solid rgba(255, 51, 51, 0.3); }
+        #escape-room-wrapper .status-unlocked { background-color: rgba(0, 255, 102, 0.15); color: var(--accent-green); border: 1px solid rgba(0, 255, 102, 0.3); }
+
+        #escape-room-wrapper .lock-icon-container { display: flex; justify-content: center; align-items: center; flex: 1; margin: 10px 0; }
+        #escape-room-wrapper .lock-icon-container svg { width: 40px; height: 40px; fill: var(--text-muted); transition: all 0.3s; }
+        #escape-room-wrapper .lock-card.unlocked .lock-icon-container svg { fill: var(--accent-green); transform: scale(1.1); }
+        #escape-room-wrapper .lock-card.active .lock-icon-container svg { fill: var(--accent-blue); }
+
+        #escape-room-wrapper .clue-tag { font-family: 'Share Tech Mono', monospace; font-size: 0.8rem; color: var(--accent-green); background-color: rgba(0, 255, 102, 0.1); border: 1px dashed var(--accent-green); padding: 3px 6px; border-radius: 4px; text-align: center; margin-top: auto; display: none; }
+        #escape-room-wrapper .lock-card.unlocked .clue-tag { display: block; }
+
+        #escape-room-wrapper .challenge-container { background-color: rgba(13, 15, 18, 0.8); border: 1px solid var(--er-border-color); border-radius: 10px; padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 15px; min-height: 250px; }
+        #escape-room-wrapper .challenge-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed var(--er-border-color); padding-bottom: 10px; gap: 10px; flex-wrap: wrap; }
+        #escape-room-wrapper .challenge-title { font-family: 'Orbitron', sans-serif; font-size: 1.05rem; color: var(--accent-gold); }
+        #escape-room-wrapper .challenge-points { font-family: 'Share Tech Mono', monospace; font-size: 0.9rem; color: var(--accent-blue); }
+        #escape-room-wrapper .challenge-prompt { font-size: 0.96rem; line-height: 1.65; color: var(--text-main); }
+        #escape-room-wrapper .challenge-prompt em { color: var(--accent-gold); font-style: normal; font-weight: 600; }
+
+        #escape-room-wrapper .input-area { display: flex; gap: 10px; margin-top: auto; }
+        #escape-room-wrapper .text-input { flex: 1; background-color: #0d0f12; border: 1px solid var(--er-border-color); border-radius: 6px; padding: 12px 15px; color: #ffffff; font-size: 1rem; outline: none; transition: all 0.3s; }
+        #escape-room-wrapper .text-input:focus { border-color: var(--accent-blue); box-shadow: 0 0 8px rgba(0, 204, 255, 0.2); }
+        #escape-room-wrapper .btn-submit { background-color: var(--accent-blue); color: #000000; border: none; border-radius: 6px; padding: 0 25px; font-weight: 700; font-family: 'Orbitron', sans-serif; font-size: 0.9rem; cursor: pointer; transition: all 0.3s; text-transform: uppercase; }
+        #escape-room-wrapper .btn-submit:hover { background-color: #33d6ff; box-shadow: var(--glow-blue); }
+
+        #escape-room-wrapper .feedback-box { font-family: 'Share Tech Mono', monospace; padding: 10px 15px; border-radius: 6px; font-size: 0.9rem; display: none; line-height: 1.45; }
+        #escape-room-wrapper .feedback-error { background-color: rgba(255, 51, 51, 0.1); color: #ff8080; border: 1px solid rgba(255, 51, 51, 0.3); }
+        #escape-room-wrapper .feedback-success { background-color: rgba(0, 255, 102, 0.1); color: #80ffaa; border: 1px solid rgba(0, 255, 102, 0.3); }
+
+        #escape-room-wrapper .control-panel-escape { background-color: var(--panel-bg); border: 1px solid var(--er-border-color); border-radius: 12px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 20px; }
+        #escape-room-wrapper .keypad-container { background-color: #0d0f12; border: 2px solid var(--er-border-color); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 15px; align-items: center; }
+        #escape-room-wrapper .keypad-screen { background-color: #080a0d; border: 1px solid #202630; width: 100%; height: 60px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'Orbitron', sans-serif; font-size: 1.8rem; font-weight: 700; letter-spacing: 5px; color: #ff3333; box-shadow: inset 0 0 15px rgba(0,0,0,0.8); text-shadow: 0 0 10px rgba(255, 51, 51, 0.5); }
+        #escape-room-wrapper .keypad-screen.success { color: var(--accent-green); text-shadow: 0 0 10px rgba(0, 255, 102, 0.5); }
+        #escape-room-wrapper .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 220px; }
+        #escape-room-wrapper .key-btn { background: linear-gradient(135deg, #1f2530, #13171f); border: 1px solid #3b4556; color: #ffffff; font-family: 'Orbitron', sans-serif; font-size: 1.2rem; font-weight: 700; padding: 15px 0; border-radius: 8px; cursor: pointer; transition: all 0.1s; box-shadow: 0 3px 0 #0d1014; }
+        #escape-room-wrapper .key-btn:active { transform: translateY(3px); box-shadow: none; background: #13171f; }
+        #escape-room-wrapper .key-btn.clear { color: var(--accent-red); font-size: 0.9rem; }
+        #escape-room-wrapper .key-btn.enter { color: var(--accent-green); font-size: 0.9rem; }
+
+        #escape-room-wrapper .clues-ledger { background-color: rgba(13, 15, 18, 0.5); border: 1px solid var(--er-border-color); border-radius: 8px; padding: 15px; display: flex; flex-direction: column; gap: 8px; }
+        #escape-room-wrapper .clues-ledger-title { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 5px; margin-bottom: 5px; }
+        #escape-room-wrapper .ledger-row { display: flex; justify-content: space-between; font-family: 'Share Tech Mono', monospace; font-size: 0.85rem; }
+        #escape-room-wrapper .ledger-digit { color: var(--accent-green); font-weight: 700; }
+
+        #escape-room-wrapper .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(13, 15, 18, 0.95); z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 20px; text-align: center; display: none; }
+        #escape-room-wrapper .success-box, #escape-room-wrapper .denied-box { background-color: var(--panel-bg); border-radius: 16px; padding: 40px; max-width: 550px; width: 90%; display: flex; flex-direction: column; align-items: center; gap: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
+        #escape-room-wrapper .success-box { border: 2px solid var(--accent-green); box-shadow: 0 0 30px rgba(0, 255, 102, 0.2); }
+        #escape-room-wrapper .denied-box { border: 2px solid var(--accent-red); box-shadow: 0 0 30px rgba(255, 51, 51, 0.2); }
+        #escape-room-wrapper .overlay-title { font-family: 'Orbitron', sans-serif; font-size: 2.1rem; font-weight: 900; letter-spacing: 2px; }
+        #escape-room-wrapper .success-text { color: var(--accent-green); text-shadow: var(--glow-green); }
+        #escape-room-wrapper .denied-text { color: var(--accent-red); text-shadow: var(--glow-red); }
+        #escape-room-wrapper .overlay-desc { font-size: 1rem; line-height: 1.6; color: var(--text-main); }
+        #escape-room-wrapper .btn-action { font-family: 'Orbitron', sans-serif; font-weight: 700; padding: 12px 30px; border-radius: 6px; cursor: pointer; border: none; text-transform: uppercase; transition: all 0.3s; }
+        #escape-room-wrapper .btn-restart { background-color: var(--accent-green); color: #000000; }
+        #escape-room-wrapper .btn-restart:hover { background-color: #33ff88; box-shadow: var(--glow-green); }
+        #escape-room-wrapper .btn-retry { background-color: var(--accent-red); color: #ffffff; }
+        #escape-room-wrapper .btn-retry:hover { background-color: #ff6666; box-shadow: var(--glow-red); }
+
+        #escape-room-wrapper .door-container { width: 150px; height: 150px; border: 4px solid var(--accent-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 10px 0; box-shadow: var(--glow-green); }
+        #escape-room-wrapper .door-icon { width: 70px; height: 70px; fill: var(--accent-green); }
+
+        /* ---------------------------------------------------
+           GIAI ĐOẠN 2: CSS TÌM HIỂU CHUYÊN ĐỀ CHI BỘ (QUIZ APP)
+        ----------------------------------------------------- */
+        #quiz-app-wrapper { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: var(--background-color); color: var(--text-color); line-height: 1.65; padding: 15px; min-height: 100vh; display: none; }
+        #quiz-app-wrapper .container { max-width: 1040px; margin: 0 auto; background: var(--white); padding: 26px; border-radius: 10px; box-shadow: var(--shadow); border: 1px solid #fed7aa; }
+        #quiz-app-wrapper .exam-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px double var(--primary-color); padding-bottom: 16px; margin-bottom: 24px; gap: 15px; }
+        #quiz-app-wrapper .header-left { text-align: center; width: 47%; font-size: 14px; }
+        #quiz-app-wrapper .header-left h3 { font-weight: 600; text-transform: uppercase; font-size: 13px; color: #7f1d1d; }
+        #quiz-app-wrapper .header-left h2 { font-size: 15px; font-weight: 800; margin-top: 4px; color: var(--primary-color); }
+        #quiz-app-wrapper .header-right { text-align: center; width: 50%; }
+        #quiz-app-wrapper .header-right h2 { font-size: 15.5px; font-weight: 800; text-transform: uppercase; color: var(--primary-color); }
+        #quiz-app-wrapper .header-right p { font-size: 13.5px; font-style: italic; margin-top: 4px; color: #475569; }
+        #quiz-app-wrapper .welcome-screen { text-align: center; padding: 25px 10px; }
+        #quiz-app-wrapper .welcome-screen h1 { color: var(--primary-color); margin-bottom: 14px; font-size: 22px; font-weight: 800; }
+        #quiz-app-wrapper .welcome-screen p { margin-bottom: 24px; color: #475569; max-width: 760px; margin-left: auto; margin-right: auto; }
+        #quiz-app-wrapper .form-group { max-width: 420px; margin: 14px auto; text-align: left; }
+        #quiz-app-wrapper .form-group label { display: block; font-weight: 700; margin-bottom: 5px; color: var(--primary-color); font-size: 14.5px; }
+        #quiz-app-wrapper .form-group input { width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 15.5px; font-family: inherit; }
+        #quiz-app-wrapper .timer-slider-container { max-width: 420px; margin: 22px auto; text-align: left; background: #fef2f2; padding: 15px; border-radius: 8px; border: 1px dashed var(--primary-color); }
+        #quiz-app-wrapper .timer-slider-container label { display: flex; justify-content: space-between; font-weight: 700; color: var(--primary-color); font-size: 14.5px; }
+        #quiz-app-wrapper .timer-slider { width: 100%; margin-top: 10px; accent-color: var(--primary-color); }
+        #quiz-app-wrapper .btn { background-color: var(--primary-color); color: var(--white); border: none; padding: 12px 24px; font-size: 15.5px; font-weight: 700; border-radius: 6px; cursor: pointer; transition: background 0.2s, transform 0.1s; font-family: inherit; }
+        #quiz-app-wrapper .btn:hover { background-color: var(--primary-dark); }
+        #quiz-app-wrapper .btn:active { transform: scale(0.98); }
+        #quiz-app-wrapper .quiz-interface { display: none; }
+        #quiz-app-wrapper .progress-bar-container { background-color: #fee2e2; height: 9px; border-radius: 5px; margin-bottom: 20px; overflow: hidden; }
+        #quiz-app-wrapper .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); width: 0%; transition: width 0.3s; }
+        #quiz-app-wrapper .quiz-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+        @media (max-width: 768px) { #quiz-app-wrapper .quiz-layout { grid-template-columns: 1fr; } #quiz-app-wrapper .exam-header { flex-direction: column; align-items: center; text-align: center; gap: 12px; } #quiz-app-wrapper .header-left, #quiz-app-wrapper .header-right { width: 100%; } }
+        #quiz-app-wrapper .question-card { background: var(--white); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; min-height: 360px; display: flex; flex-direction: column; justify-content: space-between; }
+        #quiz-app-wrapper .question-header { font-size: 16.5px; font-weight: 700; color: var(--primary-color); border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 15px; }
+        #quiz-app-wrapper .question-text { font-size: 16.5px; margin-bottom: 18px; line-height: 1.65; color: #0f172a; }
+        #quiz-app-wrapper .image-container { text-align: center; margin: 14px 0; overflow-x: auto; }
+        #quiz-app-wrapper .options-list { list-style-type: none; }
+        #quiz-app-wrapper .option-item { display: flex; align-items: flex-start; padding: 12px 15px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 10px; cursor: pointer; transition: background 0.2s, border-color 0.2s; font-size: 15.5px; }
+        #quiz-app-wrapper .option-item:hover { background-color: #fff7ed; border-color: #fdba74; }
+        #quiz-app-wrapper .option-item.selected { background-color: #fef2f2; border-color: var(--primary-color); }
+        #quiz-app-wrapper .option-item input { margin-right: 12px; margin-top: 4px; transform: scale(1.2); accent-color: var(--primary-color); }
+        #quiz-app-wrapper .tf-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        #quiz-app-wrapper .tf-table th, #quiz-app-wrapper .tf-table td { border: 1px solid var(--border-color); padding: 10px; text-align: center; font-size: 15px; }
+        #quiz-app-wrapper .tf-table th { background-color: #fef2f2; color: var(--primary-color); }
+        #quiz-app-wrapper .tf-table td.statement { text-align: left; width: 68%; line-height: 1.55; }
+        #quiz-app-wrapper .tf-btn { display: inline-block; padding: 6px 14px; margin: 2px 4px; border: 1px solid var(--border-color); border-radius: 5px; cursor: pointer; font-weight: 700; font-size: 13.5px; user-select: none; transition: all 0.2s; }
+        #quiz-app-wrapper .tf-btn.true-btn:hover { background-color: #ecfdf5; color: var(--success-color); border-color: var(--success-color); }
+        #quiz-app-wrapper .tf-btn.false-btn:hover { background-color: #fef2f2; color: var(--danger-color); border-color: var(--danger-color); }
+        #quiz-app-wrapper .tf-btn.active.true-btn { background-color: var(--success-color); color: var(--white); border-color: var(--success-color); }
+        #quiz-app-wrapper .tf-btn.active.false-btn { background-color: var(--danger-color); color: var(--white); border-color: var(--danger-color); }
+        #quiz-app-wrapper .short-answer-container { margin-top: 15px; }
+        #quiz-app-wrapper .short-answer-input { width: 100%; max-width: 360px; padding: 12px; font-size: 16.5px; border: 2px solid var(--border-color); border-radius: 6px; font-family: inherit; outline: none; transition: border-color 0.2s; }
+        #quiz-app-wrapper .short-answer-input:focus { border-color: var(--primary-color); }
+        #quiz-app-wrapper .control-panel { background: #fffaf0; border: 1px solid #fde68a; border-radius: 8px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; }
+        #quiz-app-wrapper .timer-display { font-size: 20px; font-weight: bold; color: var(--danger-color); text-align: center; padding: 10px; background: #fef2f2; border-radius: 6px; border: 1px solid #fecaca; margin-bottom: 15px; font-family: monospace; }
+        #quiz-app-wrapper .question-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 20px; }
+        #quiz-app-wrapper .grid-btn { padding: 9px 0; background: var(--white); border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 14px; transition: all 0.2s; text-align: center; }
+        #quiz-app-wrapper .grid-btn:hover { background: #fef2f2; }
+        #quiz-app-wrapper .grid-btn.current { border: 2px solid var(--primary-color); box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.2); }
+        #quiz-app-wrapper .grid-btn.answered { background-color: var(--primary-color); color: var(--white); border-color: var(--primary-color); }
+        #quiz-app-wrapper .navigation-buttons { display: flex; justify-content: space-between; margin-top: 20px; gap: 10px; }
+        #quiz-app-wrapper .results-screen { display: none; }
+        #quiz-app-wrapper .results-header { text-align: center; margin-bottom: 30px; }
+        #quiz-app-wrapper .score-banner { display: inline-block; padding: 20px 42px; background: #fef2f2; border-radius: 50%; border: 4px solid var(--primary-color); margin-bottom: 15px; }
+        #quiz-app-wrapper .score-num { font-size: 46px; font-weight: 800; color: var(--primary-color); }
+        #quiz-app-wrapper .rating-badge { font-size: 18px; font-weight: 700; color: #fef08a; background-color: var(--primary-color); padding: 8px 22px; border-radius: 20px; display: inline-block; margin-top: 10px; }
+        #quiz-app-wrapper .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 30px; }
+        @media (max-width: 480px) { #quiz-app-wrapper .stats-grid { grid-template-columns: 1fr; } }
+        #quiz-app-wrapper .stat-card { background: #fffaf0; padding: 15px; border-radius: 6px; border-left: 4px solid var(--primary-color); }
+        #quiz-app-wrapper .stat-label { font-size: 13.5px; color: #64748b; }
+        #quiz-app-wrapper .stat-val { font-size: 18px; font-weight: 700; color: var(--text-color); }
+        #quiz-app-wrapper .analysis-section { background: #f8fafc; border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; margin-bottom: 30px; }
+        #quiz-app-wrapper .analysis-title { font-size: 17px; font-weight: 800; color: var(--primary-color); margin-bottom: 15px; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px; }
+        #quiz-app-wrapper .analysis-list { list-style-type: none; }
+        #quiz-app-wrapper .analysis-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #e2e8f0; gap: 12px; font-size: 15px; }
+        #quiz-app-wrapper .analysis-item.weak { color: var(--danger-color); font-weight: 700; }
+        #quiz-app-wrapper .analysis-item.strong { color: var(--success-color); font-weight: 600; }
+        #quiz-app-wrapper .review-details { margin-top: 35px; }
+        #quiz-app-wrapper .review-question-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+        #quiz-app-wrapper .review-question-card.correct-card { border-left: 6px solid var(--success-color); }
+        #quiz-app-wrapper .review-question-card.incorrect-card { border-left: 6px solid var(--danger-color); }
+        #quiz-app-wrapper .status-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+        #quiz-app-wrapper .status-badge.correct { background-color: var(--success-color); }
+        #quiz-app-wrapper .status-badge.incorrect { background-color: var(--danger-color); }
+        #quiz-app-wrapper .explanation-box { background-color: #f8fafc; border-left: 3px solid var(--primary-color); padding: 12px 15px; margin-top: 14px; font-size: 14.8px; line-height: 1.6; }
+        #quiz-app-wrapper .review-hint-box { background-color: #fffbeb; border-left: 3px solid var(--secondary-color); padding: 10px 15px; margin-top: 10px; font-size: 14.5px; }
+        #quiz-app-wrapper .header-info-display { font-size: 14.5px; background: #fef2f2; padding: 9px 15px; border-radius: 6px; margin-bottom: 15px; display: none; justify-content: space-between; border: 1px solid #fecaca; flex-wrap: wrap; gap: 10px; }
+    </style>
+</head>
+<body>
+
+  <!-- HỘP THOẠI TÙY CHỈNH THAY THẾ ALERT / CONFIRM -->
+  <div id="custom-modal-backdrop" role="dialog" aria-modal="true">
+    <div id="custom-modal-box">
+      <div id="custom-modal-title">Thông báo</div>
+      <div id="custom-modal-message">Nội dung thông báo...</div>
+      <div id="custom-modal-actions">
+        <button id="custom-modal-cancel" class="modal-btn modal-btn-cancel" style="display:none;">Hủy</button>
+        <button id="custom-modal-ok" class="modal-btn modal-btn-ok">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANTI-CHEAT SCRIPT -->
+  <script>
+    document.addEventListener('contextmenu', event => event.preventDefault());
+    document.onkeydown = function(e) {
+        if (e.keyCode === 123) { return false; } 
+        if (e.ctrlKey && e.shiftKey && e.keyCode === 'I'.charCodeAt(0)) { return false; } 
+        if (e.ctrlKey && e.shiftKey && e.keyCode === 'C'.charCodeAt(0)) { return false; } 
+        if (e.ctrlKey && e.shiftKey && e.keyCode === 'J'.charCodeAt(0)) { return false; } 
+        if (e.ctrlKey && e.keyCode === 'U'.charCodeAt(0)) { return false; } 
+    };
+  </script>
+
+  <!-- ========================================================
+       GIAI ĐOẠN 1: PHÒNG THOÁT HIỂM (KHỞI ĐỘNG CHỈ THỊ 07-CT/TW)
+  ======================================================== -->
+  <div id="escape-room-wrapper">
+    <header>
+        <h1>GIẢI MÃ CHUYÊN ĐỀ <span>CHỈ THỊ 07-CT/TW</span></h1>
+        <div class="subtitle">THÔNG TIN SINH HOẠT CHI BỘ SỐ 12/2026 – NHỮNG ĐIỂM MỚI SO VỚI CHỈ THỊ 05-CT/TW</div>
+    </header>
+
+    <section class="dashboard">
+        <div class="dash-card">
+            <div class="dash-label">Điểm khởi động</div>
+            <div class="dash-value" id="score-val">100</div>
+        </div>
+        <div class="dash-card">
+            <div class="dash-label">Tiến trình giải mã</div>
+            <div class="dash-value" id="progress-text" style="color: var(--accent-blue); margin-bottom: 5px;">0/4 Ổ KHÓA</div>
+            <div id="progress-container"><div id="progress-bar"></div></div>
+        </div>
+        <div class="dash-card">
+            <div class="dash-label">Hệ thống âm thanh</div>
+            <button id="btn-sound-toggle" style="background: rgba(255,255,255,0.05); border: 1px solid var(--er-border-color); color: var(--accent-blue); padding: 5px 15px; border-radius: 4px; font-family: 'Share Tech Mono', monospace; cursor: pointer;">
+                ÂM THANH: ĐANG BẬT
+            </button>
+        </div>
+    </section>
+
+    <main>
+        <div class="workspace-panel">
+            <div class="panel-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                4 Ổ Khóa Từ Khóa Cốt Lõi – Chỉ Thị Số 07-CT/TW
+            </div>
+
+            <div class="locks-grid">
+                <div class="lock-card active" id="lock1" onclick="selectLock(1)">
+                    <div class="lock-header"><span class="lock-name">Ổ KHÓA 1</span><span class="lock-status-badge status-locked" id="lock-status-1">Locked</span></div>
+                    <div class="lock-icon-container"><svg viewBox="0 0 24 24" id="lock-icon-1"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></div>
+                    <div class="clue-tag" id="clue-tag-1">CHỮ SỐ: <span class="digit-val">?</span></div>
+                </div>
+
+                <div class="lock-card" id="lock2" onclick="selectLock(2)">
+                    <div class="lock-header"><span class="lock-name">Ổ KHÓA 2</span><span class="lock-status-badge status-locked" id="lock-status-2">Locked</span></div>
+                    <div class="lock-icon-container"><svg viewBox="0 0 24 24" id="lock-icon-2"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></div>
+                    <div class="clue-tag" id="clue-tag-2">CHỮ SỐ: <span class="digit-val">?</span></div>
+                </div>
+
+                <div class="lock-card" id="lock3" onclick="selectLock(3)">
+                    <div class="lock-header"><span class="lock-name">Ổ KHÓA 3</span><span class="lock-status-badge status-locked" id="lock-status-3">Locked</span></div>
+                    <div class="lock-icon-container"><svg viewBox="0 0 24 24" id="lock-icon-3"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></div>
+                    <div class="clue-tag" id="clue-tag-3">CHỮ SỐ: <span class="digit-val">?</span></div>
+                </div>
+
+                <div class="lock-card" id="lock4" onclick="selectLock(4)">
+                    <div class="lock-header"><span class="lock-name">Ổ KHÓA 4</span><span class="lock-status-badge status-locked" id="lock-status-4">Locked</span></div>
+                    <div class="lock-icon-container"><svg viewBox="0 0 24 24" id="lock-icon-4"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></div>
+                    <div class="clue-tag" id="clue-tag-4">CHỮ SỐ: <span class="digit-val">?</span></div>
+                </div>
+            </div>
+
+            <div class="challenge-container">
+                <div class="challenge-header">
+                    <span class="challenge-title" id="chal-title">THỬ THÁCH</span>
+                    <span class="challenge-points" id="chal-status">TRẠNG THÁI: CHƯA GIẢI</span>
+                </div>
+                <div class="challenge-prompt" id="chal-prompt">Nội dung thử thách...</div>
+                <div class="feedback-box" id="feedback-display"></div>
+                <div class="input-area" id="input-control-box">
+                    <input type="text" class="text-input" id="answer-field" placeholder="Nhập câu trả lời của bạn..." onkeydown="if(event.key === 'Enter') checkAnswer()">
+                    <button class="btn-submit" onclick="checkAnswer()">Gửi</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="control-panel-escape">
+            <div class="panel-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Nhập Mật Mã Mở Cửa
+            </div>
+
+            <div class="clues-ledger">
+                <div class="clues-ledger-title">Sổ Tay Manh Mối Thu Thập</div>
+                <div class="ledger-row"><span>Chữ số từ Ổ khóa 1:</span><span class="ledger-digit" id="ledger-c1">-</span></div>
+                <div class="ledger-row"><span>Chữ số từ Ổ khóa 2:</span><span class="ledger-digit" id="ledger-c2">-</span></div>
+                <div class="ledger-row"><span>Chữ số từ Ổ khóa 3:</span><span class="ledger-digit" id="ledger-c3">-</span></div>
+                <div class="ledger-row"><span>Chữ số từ Ổ khóa 4:</span><span class="ledger-digit" id="ledger-c4">-</span></div>
+            </div>
+
+            <div class="keypad-container">
+                <div class="keypad-screen" id="keypad-display">----</div>
+                <div class="keypad-grid">
+                    <button class="key-btn" onclick="pressKey('1')">1</button><button class="key-btn" onclick="pressKey('2')">2</button><button class="key-btn" onclick="pressKey('3')">3</button>
+                    <button class="key-btn" onclick="pressKey('4')">4</button><button class="key-btn" onclick="pressKey('5')">5</button><button class="key-btn" onclick="pressKey('6')">6</button>
+                    <button class="key-btn" onclick="pressKey('7')">7</button><button class="key-btn" onclick="pressKey('8')">8</button><button class="key-btn" onclick="pressKey('9')">9</button>
+                    <button class="key-btn clear" onclick="pressKey('C')">C</button><button class="key-btn" onclick="pressKey('0')">0</button><button class="key-btn enter" onclick="submitPasscode()">ENTER</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="overlay" id="overlay-success">
+        <div class="success-box">
+            <h2 class="overlay-title success-text">MỞ KHÓA THÀNH CÔNG!</h2>
+            <div class="door-container"><svg class="door-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.4z"/></svg></div>
+            <p class="overlay-desc">Chúc mừng đồng chí đã giải mã thành công cả 4 ổ khóa khởi động! Hãy bước vào phần Trắc nghiệm tìm hiểu Chuyên đề Sinh hoạt Chi bộ số 12/2026 gồm 20 câu hỏi.</p>
+            <div style="font-family: 'Share Tech Mono', monospace; font-size: 1.4rem; color: #ffcc00; margin: 10px 0;" id="success-score">ĐIỂM KHỞI ĐỘNG: 100/100</div>
+            <button class="btn-action btn-restart" onclick="transitionToQuiz()">VÀO PHẦN TÌM HIỂU CHUYÊN ĐỀ</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay-denied">
+        <div class="denied-box">
+            <h2 class="overlay-title denied-text">ACCESS DENIED!</h2>
+            <div style="margin: 20px 0;"><svg fill="#ff3333" width="80" height="80" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></div>
+            <p class="overlay-desc">Mật mã chưa chính xác! Xin đồng chí kiểm tra lại 4 chữ số đã thu thập trong Sổ Tay Manh Mối.</p>
+            <button class="btn-action btn-retry" onclick="closeDeniedOverlay()">Kiểm tra lại manh mối</button>
+        </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       GIAI ĐOẠN 2: TÌM HIỂU CHUYÊN ĐỀ SINH HOẠT CHI BỘ SỐ 12/2026
+  ======================================================== -->
+  <div id="quiz-app-wrapper">
+    <div class="container">
+      <div class="exam-header">
+        <div class="header-left">
+          <h3>THÔNG TIN SINH HOẠT CHI BỘ SỐ 12/2026</h3>
+          <h2>NHỮNG ĐIỂM MỚI CỦA CHỈ THỊ SỐ 07-CT/TW</h2>
+          <p style="margin-top: 8px; font-size: 12.5px; border: 1px dashed var(--primary-color); padding: 2px 8px; display: inline-block; color: #7f1d1d;">(20 CÂU HỎI – THANG ĐIỂM 10,00)</p>
+        </div>
+        <div class="header-right">
+          <h2>CHUYÊN ĐỀ HỌC TẬP, THỰC HÀNH THEO BÁC</h2>
+          <p><b>Nguồn tài liệu:</b> Ban Tuyên giáo Trung ương</p>
+          <p style="font-size: 12px; color: #64748b;">Phần I: 12 câu (3,0đ) | Phần II: 4 câu Đ/S (4,0đ) | Phần III: 4 câu TLN (3,0đ)</p>
+        </div>
+      </div>
+
+      <div id="profile-display" class="header-info-display">
+        <span><b>Cán bộ / Đảng viên:</b> <span id="disp-name">--</span></span>
+        <span><b>Chi bộ / Đơn vị:</b> <span id="disp-class">--</span></span>
+        <span><b>Mã thẻ / STT:</b> <span id="disp-stt">--</span></span>
+      </div>
+
+      <div id="welcome-screen" class="welcome-screen">
+        <h1>TÌM HIỂU CHUYÊN ĐỀ SINH HOẠT CHI BỘ SỐ 12/2026</h1>
+        <p>Bộ câu hỏi gồm <strong>20 câu</strong> (thang điểm 10,00) bao quát trọn vẹn <strong>6 điểm mới</strong> của <strong>Chỉ thị số 07-CT/TW</strong> (ngày 13/7/2026) so với <strong>Chỉ thị số 05-CT/TW</strong> (ngày 15/5/2016): kế thừa thường xuyên, bổ sung phương pháp Hồ Chí Minh, chuyển sang thực hành, đánh giá bằng sản phẩm &amp; sự hài lòng, cụ thể hóa 3 nhóm tiêu chí nêu gương, văn hóa công vụ và ứng dụng công nghệ số, AI.</p>
+        
+        <div class="form-group"><label for="student-name">Họ và tên đảng viên / cán bộ *</label><input type="text" id="student-name" placeholder="Ví dụ: Nguyễn Văn A" required></div>
+        <div class="form-group"><label for="student-class">Chi bộ / Đơn vị công tác *</label><input type="text" id="student-class" placeholder="Ví dụ: Chi bộ Khối Tự nhiên" required></div>
+        <div class="form-group"><label for="student-stt">Số thứ tự / Ghi chú (không bắt buộc)</label><input type="text" id="student-stt" placeholder="Ví dụ: Tổ Đảng 1"></div>
+        <div class="timer-slider-container">
+          <label for="time-limit"><span>Thời gian thực hiện chuyên đề:</span><span id="slider-val">20 phút</span></label>
+          <input type="range" id="time-limit" class="timer-slider" min="5" max="60" value="20" step="5">
+          <p style="font-size: 11.5px; color: #64748b; margin-top: 5px; font-style: italic;">Có thể điều chỉnh thời lượng phù hợp với thời gian sinh hoạt Chi bộ (từ 5 đến 60 phút).</p>
+        </div>
+        <button id="start-btn" class="btn" style="font-size: 17px; padding: 14px 38px; margin-top: 15px;">BẮT ĐẦU TÌM HIỂU CHUYÊN ĐỀ</button>
+      </div>
+
+      <div id="quiz-interface" class="quiz-interface">
+        <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 5px; font-weight: 700; color: var(--primary-color);">
+          <span>Tiến trình hoàn thành: <span id="progress-text-quiz">0/20</span> câu</span>
+          <span>Tỉ lệ: <span id="progress-percent-quiz">0%</span></span>
+        </div>
+        <div class="progress-bar-container"><div id="progress-bar-quiz" class="progress-bar"></div></div>
+
+        <div class="quiz-layout">
+          <div class="question-column">
+            <div class="question-card">
+              <div>
+                <div id="section-header" style="font-size: 13.5px; font-weight: 700; color: #9a3412; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 0.4px; border-left: 4px solid #ea580c; padding: 5px 10px; background: #ffedd5; display: inline-block; border-radius: 0 4px 4px 0;"></div>
+                <div id="question-header" class="question-header">Câu 1</div>
+                <div id="question-text" class="question-text">Nội dung câu hỏi...</div>
+                <div id="question-image" class="image-container"></div>
+                <div id="answers-container"></div>
+              </div>
+              <div class="navigation-buttons">
+                <button id="prev-btn" class="btn" style="background-color: #64748b;">&larr; Câu trước</button>
+                <button id="next-btn" class="btn">Câu tiếp theo &rarr;</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-panel">
+            <div>
+              <div style="font-weight: 700; color: var(--primary-color); margin-bottom: 8px; text-align: center;">THỜI GIAN CÒN LẠI</div>
+              <div id="timer" class="timer-display">20:00</div>
+              <div style="font-weight: 700; color: var(--primary-color); margin-bottom: 10px; font-size: 13.5px;">PHIẾU TRẢ LỜI ĐIỆN TỬ</div>
+              <div id="question-grid" class="question-grid"></div>
+            </div>
+            <button id="submit-btn" class="btn" style="background-color: var(--danger-color); width: 100%; padding: 14px; font-size: 17px; margin-top: 15px;">NỘP BÀI &amp; XEM KẾT QUẢ &darr;</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="results-screen" class="results-screen">
+        <div class="results-header">
+          <h1 style="color: var(--primary-color); margin-bottom: 15px; font-size: 22px;">KẾT QUẢ TÌM HIỂU CHUYÊN ĐỀ CHỈ THỊ 07-CT/TW</h1>
+          <div class="score-banner">
+            <div id="score" class="score-num">0.00</div>
+            <div style="font-size: 13.5px; color: var(--primary-color); font-weight: 700; text-transform: uppercase;">Điểm / 10</div>
+          </div>
+          <div><div id="rating" class="rating-badge">Đánh giá: --</div></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">Cán bộ / Đảng viên</div><div id="res-name" class="stat-val">--</div></div>
+          <div class="stat-card"><div class="stat-label">Chi bộ / Đơn vị</div><div id="res-class" class="stat-val">--</div></div>
+          <div class="stat-card"><div class="stat-label">Số câu đã hoàn thành</div><div id="res-answered" class="stat-val">0 / 20 câu</div></div>
+          <div class="stat-card"><div class="stat-label">Tỉ lệ chính xác hoàn toàn</div><div id="res-accuracy" class="stat-val">0%</div></div>
+        </div>
+
+        <div class="analysis-section">
+          <div class="analysis-title">PHÂN TÍCH MỨC ĐỘ NẮM VỮNG THEO 6 ĐIỂM MỚI CỦA CHỈ THỊ 07-CT/TW</div>
+          <div id="analysis-list" class="analysis-list"></div>
+          <div id="improvement-tips" style="margin-top: 20px; padding: 15px; background-color: #fff; border-radius: 6px; border-left: 4px solid var(--secondary-color);">
+            <h4 style="color: var(--primary-color); margin-bottom: 8px;">Tổng kết &amp; Định hướng nghiên cứu sâu thêm:</h4>
+            <div id="tips-content" style="font-size: 15px; line-height: 1.55;">Hệ thống đang tổng hợp dữ liệu...</div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 15px; margin-bottom: 30px; justify-content: center; flex-wrap: wrap;">
+          <a href="#detailed-answers-anchor" class="btn" style="text-decoration: none; text-align: center; line-height: 1.4;">XEM ĐÁP ÁN &amp; TRÍCH DẪN CHI TIẾT &darr;</a>
+        </div>
+
+        <div id="detailed-answers-anchor" style="height: 1px; margin-top: 10px;"></div>
+        
+        <div class="review-details">
+          <h2 style="color: var(--primary-color); margin-bottom: 20px; border-bottom: 2px solid var(--primary-color); padding-bottom: 10px; font-size: 19px;">
+            BẢNG TRA CỨU ĐÁP ÁN CHI TIẾT &amp; GHI NHỚ CHUYÊN ĐỀ
+          </h2>
+          <div id="review-cards-container"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // HỆ THỐNG HỘP THOẠI THÔNG BÁO TÙY CHỈNH
+    // ==========================================
+    const modalBackdrop = document.getElementById('custom-modal-backdrop');
+    const modalTitle = document.getElementById('custom-modal-title');
+    const modalMessage = document.getElementById('custom-modal-message');
+    const modalOkBtn = document.getElementById('custom-modal-ok');
+    const modalCancelBtn = document.getElementById('custom-modal-cancel');
+
+    function showNotice(title, message, onClose) {
+      modalTitle.textContent = title;
+      modalMessage.textContent = message;
+      modalCancelBtn.style.display = 'none';
+      modalOkBtn.textContent = 'Đã hiểu';
+      modalBackdrop.style.display = 'flex';
+      modalOkBtn.onclick = () => {
+        modalBackdrop.style.display = 'none';
+        if (typeof onClose === 'function') onClose();
+      };
+    }
+
+    function showConfirm(title, message, onConfirm) {
+      modalTitle.textContent = title;
+      modalMessage.textContent = message;
+      modalCancelBtn.style.display = 'inline-block';
+      modalOkBtn.textContent = 'Xác nhận nộp bài';
+      modalBackdrop.style.display = 'flex';
+      modalCancelBtn.onclick = () => { modalBackdrop.style.display = 'none'; };
+      modalOkBtn.onclick = () => {
+        modalBackdrop.style.display = 'none';
+        if (typeof onConfirm === 'function') onConfirm();
+      };
+    }
+
+    // Hàm chuẩn hóa chuỗi tiếng Việt không phân biệt hoa/thường và khoảng trắng thừa
+    function normalizeText(str) {
+      return (str || "").toString().trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    // ==========================================
+    // MODULE 1: ESCAPE ROOM (4 Ổ KHÓA CHỈ THỊ 07-CT/TW)
+    // ==========================================
+    let escapeScore = 100;
+    let activeLock = 1;
+    let isSoundOn = true;
+    let passcodeEntered = "";
+    let dynamicPasscode = ""; 
+
+    const locks = {
+        1: {
+            id: 1,
+            title: "THỬ THÁCH 1: SỐ HIỆU CHỈ THỊ MỚI CỦA BỘ CHÍNH TRỊ",
+            prompt: `Ngày <strong>13/7/2026</strong>, Bộ Chính trị đã ban hành một Chỉ thị mới kế thừa Chỉ thị số 05-CT/TW (ngày 15/5/2016) nhằm nâng tầm việc học tập, thực hành theo Bác trong giai đoạn phát triển mới.<br><br>
+            <strong>Yêu cầu:</strong> Đó là Chỉ thị số bao nhiêu? (Nhập số hiệu, ví dụ: <em>07</em> hoặc <em>7</em>).`,
+            answers: ["07", "7", "07-ct/tw", "chỉ thị 07", "chi thi 07"],
+            unlocked: false,
+            clueDigit: "0",
+            hint: "Manh mối: Xem tiêu đề trang 1 tài liệu Thông tin Sinh hoạt Chi bộ số 12/2026: Chỉ thị số ...-CT/TW."
+        },
+        2: {
+            id: 2,
+            title: "THỬ THÁCH 2: THÀNH TỐ MỚI ĐƯỢC BỔ SUNG",
+            prompt: `So với Chỉ thị số 05-CT/TW (tư tưởng, đạo đức, phong cách Hồ Chí Minh), Chỉ thị số 07-CT/TW đã bổ sung thêm một thành tố mới rất quan trọng để nâng cao năng lực giải quyết công việc thực tiễn:<br>
+            <div style="text-align:center; margin:10px 0; font-size:1.05rem; font-weight:bold; color:#ffcc00;">“Tư tưởng, đạo đức, .................., phong cách Hồ Chí Minh”</div>
+            <strong>Yêu cầu:</strong> Điền cụm từ gồm 2 tiếng còn thiếu (có dấu hoặc không dấu đều được).`,
+            answers: ["phương pháp", "phuong phap", "phươngpháp", "phuongphap"],
+            unlocked: false,
+            clueDigit: "0",
+            hint: "Manh mối: Thành tố mới nhấn mạnh cách thức nhận thức, lãnh đạo, công tác và giải quyết công việc thiết thực, hiệu quả (bắt đầu bằng chữ P)."
+        },
+        3: {
+            id: 3,
+            title: "THỬ THÁCH 3: CHUYỂN TỪ NHẬN THỨC SANG HÀNH ĐỘNG",
+            prompt: `Chỉ thị số 07-CT/TW khái quát định hướng đổi mới theo hướng chuyển từ <em>“học tập – làm theo và nêu gương”</em> sang:<br>
+            <div style="text-align:center; margin:10px 0; font-size:1.05rem; font-weight:bold; color:#00ff66;">“học tập – .................. – nêu gương”</div>
+            <strong>Yêu cầu:</strong> Điền cụm từ gồm 2 tiếng còn thiếu (có dấu hoặc không dấu đều được).`,
+            answers: ["thực hành", "thuc hanh", "thựchành", "thuchanh"],
+            unlocked: false,
+            clueDigit: "0",
+            hint: "Manh mối: Xem Mục 3 trang 2: Chuyển mạnh việc học tập và làm theo sang ... thường xuyên, tự giác, thiết thực."
+        },
+        4: {
+            id: 4,
+            title: "THỬ THÁCH 4: CỤ THỂ HÓA TRÁCH NHIỆM NÊU GƯƠNG",
+            prompt: `Chỉ thị số 07-CT/TW xác định nêu gương là phương thức lãnh đạo quan trọng và cụ thể hóa trách nhiệm nêu gương thành mấy <strong>nhóm tiêu chí</strong> (gồm: bản lĩnh chính trị – tư duy đổi mới – năng lực tổ chức thực hiện; đạo đức công vụ – kỷ luật thực thi; tinh thần phục vụ Nhân dân)?<br><br>
+            <strong>Yêu cầu:</strong> Nhập 1 chữ số.`,
+            answers: ["3", "ba"],
+            unlocked: false,
+            clueDigit: "0",
+            hint: "Manh mối: Đếm số nhóm tiêu chí được liệt kê trong Mục 5 (trang 3 của tài liệu)."
+        }
+    };
+
+    // Sinh mật mã 4 chữ số ngẫu nhiên cho mỗi lượt mở trang
+    for (let i = 1; i <= 4; i++) {
+        locks[i].clueDigit = Math.floor(Math.random() * 10).toString();
+        dynamicPasscode += locks[i].clueDigit;
+    }
+
+    let audioCtx = null;
+    function initAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+
+    function playSound(type) {
+        if (!isSoundOn) return;
+        try {
+            initAudio(); const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            if (type === 'click') {
+                osc.type = 'sine'; osc.frequency.setValueAtTime(600, audioCtx.currentTime); gain.gain.setValueAtTime(0.1, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1); osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+            } else if (type === 'unlock') {
+                osc.type = 'triangle'; osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2); osc.frequency.setValueAtTime(1046.50, audioCtx.currentTime + 0.3); gain.gain.setValueAtTime(0.15, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5); osc.start(); osc.stop(audioCtx.currentTime + 0.5);
+            } else if (type === 'error') {
+                osc.type = 'sawtooth'; osc.frequency.setValueAtTime(120, audioCtx.currentTime); gain.gain.setValueAtTime(0.2, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4); osc.start(); osc.stop(audioCtx.currentTime + 0.4);
+            } else if (type === 'victory') {
+                const osc2 = audioCtx.createOscillator(); const gain2 = audioCtx.createGain(); osc2.connect(gain2); gain2.connect(audioCtx.destination);
+                osc.type = 'sawtooth'; osc.frequency.setValueAtTime(80, audioCtx.currentTime); osc.frequency.linearRampToValueAtTime(150, audioCtx.currentTime + 1.5); gain.gain.setValueAtTime(0.3, audioCtx.currentTime); gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 1.5);
+                osc2.type = 'sine'; osc2.frequency.setValueAtTime(523.25, audioCtx.currentTime); osc2.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.3); osc2.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.6); osc2.frequency.setValueAtTime(1046.50, audioCtx.currentTime + 0.9); gain2.gain.setValueAtTime(0.2, audioCtx.currentTime); gain2.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 1.8);
+                osc.start(); osc2.start(); osc.stop(audioCtx.currentTime + 1.8); osc2.stop(audioCtx.currentTime + 1.8);
+            }
+        } catch (e) { console.log("Audio failed to load", e); }
+    }
+
+    document.getElementById('btn-sound-toggle').addEventListener('click', function() {
+        isSoundOn = !isSoundOn; this.textContent = isSoundOn ? "ÂM THANH: ĐANG BẬT" : "ÂM THANH: ĐANG TẮT"; this.style.color = isSoundOn ? "var(--accent-blue)" : "var(--text-muted)"; playSound('click');
+    });
+
+    function selectLock(num) {
+        playSound('click'); activeLock = num;
+        for (let i = 1; i <= 4; i++) { document.getElementById(`lock${i}`).classList.remove('active'); }
+        document.getElementById(`lock${num}`).classList.add('active');
+
+        const chal = locks[num];
+        document.getElementById('chal-title').innerHTML = chal.title;
+        document.getElementById('chal-prompt').innerHTML = chal.prompt;
+        document.getElementById('chal-status').textContent = chal.unlocked ? "TRẠNG THÁI: ĐÃ MỞ KHÓA" : "TRẠNG THÁI: CHƯA GIẢI";
+        
+        const feedbackBox = document.getElementById('feedback-display');
+        const answerField = document.getElementById('answer-field');
+        const inputArea = document.getElementById('input-control-box');
+
+        if (chal.unlocked) {
+            feedbackBox.style.display = "block"; feedbackBox.className = "feedback-box feedback-success";
+            feedbackBox.innerHTML = `MỞ KHÓA THÀNH CÔNG! Chữ số bí mật nhận được là: <strong style="font-size: 1.25rem; font-family: Orbitron">${chal.clueDigit}</strong>`;
+            inputArea.style.display = "none";
+        } else {
+            feedbackBox.style.display = "none"; inputArea.style.display = "flex"; answerField.value = ""; answerField.placeholder = "Nhập câu trả lời cho Thử thách " + num + "...";
+        }
+    }
+
+    window.onload = function() { selectLock(1); };
+
+    function checkAnswer() {
+        const val = normalizeText(document.getElementById('answer-field').value);
+        const valNoSpace = val.replace(/\s+/g, '');
+        const chal = locks[activeLock]; const feedbackBox = document.getElementById('feedback-display');
+        if (val === "") return;
+
+        if (chal.answers.includes(val) || chal.answers.includes(valNoSpace)) {
+            chal.unlocked = true; playSound('unlock');
+            document.getElementById('chal-status').textContent = "TRẠNG THÁI: ĐÃ MỞ KHÓA";
+            feedbackBox.style.display = "block"; feedbackBox.className = "feedback-box feedback-success";
+            feedbackBox.innerHTML = `CHÍNH XÁC! Ổ khóa số ${activeLock} đã được mở! <br>Chữ số mật mã thu được là: <strong style="font-size: 1.3rem; font-family: Orbitron; color: var(--accent-green)">${chal.clueDigit}</strong>`;
+            document.getElementById('input-control-box').style.display = "none";
+            const card = document.getElementById(`lock${activeLock}`); card.classList.add('unlocked');
+            document.getElementById(`lock-status-${activeLock}`).className = "lock-status-badge status-unlocked";
+            document.getElementById(`lock-status-${activeLock}`).textContent = "Unlocked";
+            document.getElementById(`clue-tag-${activeLock}`).querySelector('.digit-val').textContent = chal.clueDigit;
+            document.getElementById(`ledger-c${activeLock}`).textContent = chal.clueDigit;
+            updateEscapeProgress();
+        } else {
+            playSound('error'); escapeScore = Math.max(0, escapeScore - 10); document.getElementById('score-val').textContent = escapeScore;
+            feedbackBox.style.display = "block"; feedbackBox.className = "feedback-box feedback-error";
+            feedbackBox.innerHTML = `CHƯA CHÍNH XÁC! <br>${chal.hint}`;
+        }
+    }
+
+    function updateEscapeProgress() {
+        let solvedCount = 0;
+        for (let i = 1; i <= 4; i++) { if (locks[i].unlocked) solvedCount++; }
+        const pct = (solvedCount / 4) * 100;
+        document.getElementById('progress-bar').style.width = pct + "%";
+        document.getElementById('progress-text').textContent = `${solvedCount}/4 Ổ KHÓA`;
+    }
+
+    function pressKey(char) {
+        playSound('click'); const display = document.getElementById('keypad-display');
+        if (char === 'C') { passcodeEntered = ""; display.textContent = "----"; } 
+        else { if (passcodeEntered.length < 4) { passcodeEntered += char; display.textContent = passcodeEntered.padEnd(4, '-'); } }
+    }
+
+    function submitPasscode() {
+        const display = document.getElementById('keypad-display');
+        let allSolved = true;
+        for (let i = 1; i <= 4; i++) { if (!locks[i].unlocked) allSolved = false; }
+        if (!allSolved) {
+            playSound('error');
+            showNotice("Chưa mở hết ổ khóa", "Đồng chí cần mở khóa thành công cả 4 ổ khóa từ khóa để thu thập đủ 4 chữ số mật mã trước khi nhấn ENTER!");
+            return;
+        }
+
+        if (passcodeEntered === dynamicPasscode) {
+            playSound('victory'); display.className = "keypad-screen success";
+            setTimeout(() => {
+                document.getElementById('success-score').textContent = `ĐIỂM KHỞI ĐỘNG: ${escapeScore}/100`;
+                document.getElementById('overlay-success').style.display = "flex";
+            }, 500);
+        } else {
+            playSound('error'); document.getElementById('overlay-denied').style.display = "flex";
+        }
+    }
+
+    function closeDeniedOverlay() {
+        playSound('click'); document.getElementById('overlay-denied').style.display = "none"; passcodeEntered = ""; document.getElementById('keypad-display').textContent = "----";
+    }
+
+    function transitionToQuiz() {
+        playSound('click'); document.getElementById('escape-room-wrapper').style.display = 'none'; document.getElementById('quiz-app-wrapper').style.display = 'block'; window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // MODULE 2: SƠ ĐỒ SVG TRỰC QUAN CHO CHUYÊN ĐỀ
+    // ==========================================
+    const svgDatabase = {
+      // Sơ đồ 1: Chuyển dịch nâng tầm từ Chỉ thị 05 (2016) sang Chỉ thị 07 (2026)
+      svg_compare: `<svg width="560" height="165" viewBox="0 0 560 165" style="background:#fff; border:1px solid #fecaca; border-radius:8px; max-width:100%; height:auto;">
+        <defs><marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1.5 L8,5 L0,8.5 z" fill="#991b1b"/></marker></defs>
+        <!-- Khối trái: Chỉ thị 05 -->
+        <rect x="14" y="18" width="228" height="128" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>
+        <rect x="14" y="18" width="228" height="32" rx="8" fill="#475569"/>
+        <text x="128" y="39" font-family="Inter, Arial" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">CHỈ THỊ 05-CT/TW (15/5/2016)</text>
+        <text x="128" y="74" font-family="Inter, Arial" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">“Học tập – Làm theo và Nêu gương”</text>
+        <text x="128" y="100" font-family="Inter, Arial" font-size="11.5" fill="#475569" text-anchor="middle">3 thành tố: Tư tưởng, đạo đức,</text>
+        <text x="128" y="118" font-family="Inter, Arial" font-size="11.5" fill="#475569" text-anchor="middle">phong cách Hồ Chí Minh</text>
+        <!-- Mũi tên nâng tầm -->
+        <line x1="248" y1="82" x2="302" y2="82" stroke="#991b1b" stroke-width="3" marker-end="url(#arrRed)"/>
+        <text x="275" y="72" font-family="Inter, Arial" font-size="10.5" font-weight="700" fill="#991b1b" text-anchor="middle">NÂNG TẦM</text>
+        <!-- Khối phải: Chỉ thị 07 -->
+        <rect x="312" y="18" width="234" height="128" rx="8" fill="#fef2f2" stroke="#991b1b" stroke-width="2"/>
+        <rect x="312" y="18" width="234" height="32" rx="8" fill="#991b1b"/>
+        <text x="429" y="39" font-family="Inter, Arial" font-size="13" font-weight="700" fill="#fef08a" text-anchor="middle">CHỈ THỊ 07-CT/TW (13/7/2026)</text>
+        <text x="429" y="74" font-family="Inter, Arial" font-size="12.5" font-weight="700" fill="#991b1b" text-anchor="middle">“Học tập – Thực hành – Nêu gương”</text>
+        <text x="429" y="100" font-family="Inter, Arial" font-size="11.5" font-weight="600" fill="#7f1d1d" text-anchor="middle">4 thành tố: Bổ sung PHƯƠNG PHÁP</text>
+        <text x="429" y="118" font-family="Inter, Arial" font-size="11.5" fill="#7f1d1d" text-anchor="middle">Hồ Chí Minh &amp; Đánh giá bằng kết quả</text>
+      </svg>`,
+
+      // Sơ đồ 2: Mối quan hệ hữu cơ 4 thành tố
+      svg_four_pillars: `<svg width="560" height="190" viewBox="0 0 560 190" style="background:#fff; border:1px solid #fde68a; border-radius:8px; max-width:100%; height:auto;">
+        <rect x="140" y="10" width="280" height="32" rx="16" fill="#991b1b"/>
+        <text x="280" y="31" font-family="Inter, Arial" font-size="12.5" font-weight="700" fill="#fef08a" text-anchor="middle">MỐI QUAN HỆ HỮU CƠ, THỐNG NHẤT</text>
+        <!-- Đường nối -->
+        <line x1="280" y1="42" x2="72" y2="66" stroke="#b45309" stroke-width="1.5"/>
+        <line x1="280" y1="42" x2="210" y2="66" stroke="#b45309" stroke-width="1.5"/>
+        <line x1="280" y1="42" x2="350" y2="66" stroke="#b45309" stroke-width="1.5"/>
+        <line x1="280" y1="42" x2="488" y2="66" stroke="#b45309" stroke-width="1.5"/>
+        <!-- 4 Cột -->
+        <rect x="12" y="66" width="122" height="108" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+        <text x="73" y="88" font-family="Inter, Arial" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">1. TƯ TƯỞNG</text>
+        <text x="73" y="114" font-family="Inter, Arial" font-size="11" fill="#334155" text-anchor="middle">Định hướng</text>
+        <text x="73" y="132" font-family="Inter, Arial" font-size="11" fill="#334155" text-anchor="middle">nhận thức</text>
+        <text x="73" y="150" font-family="Inter, Arial" font-size="11" fill="#334155" text-anchor="middle">và hành động</text>
+
+        <rect x="148" y="66" width="122" height="108" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+        <text x="209" y="88" font-family="Inter, Arial" font-size="12.5" font-weight="700" fill="#991b1b" text-anchor="middle">2. ĐẠO ĐỨC</text>
+        <text x="209" y="114" font-family="Inter, Arial" font-size="11" fill="#334155" text-anchor="middle">Nền tảng giá trị</text>
+        <text x="209" y="132" font-family="Inter, Arial" font-size="11" fill="#334155" text-anchor="middle">của người</text>
+        <text x="209" y="150" font-family="Inter, Arial" font-size="11" fill="#334155" text-anchor="middle">cách mạng</text>
+
+        <rect x="284" y="66" width="130" height="108" rx="7" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+        <text x="349" y="88" font-family="Inter, Arial" font-size="12" font-weight="800" fill="#854d0e" text-anchor="middle">3. PHƯƠNG PHÁP ★</text>
+        <text x="349" y="114" font-family="Inter, Arial" font-size="11" fill="#334155" text-anchor="middle">Cách thức nhận thức,</text>
+        <text x="349" y="132" font-family="Inter, Arial" font-size="11" fill="#334155" text-anchor="middle">tổ chức và giải quyết</text>
+        <text x="349" y="150" font-family="Inter, Arial" font-size="11" fill="#334155" text-anchor="middle">công việc</text>
+
+        <rect x="428" y="66" width="120" height="108" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+        <text x="488" y="88" font-family="Inter, Arial" font-size="12.5" font-weight="700" fill="#065f46" text-anchor="middle">4. PHONG CÁCH</text>
+        <text x="488" y="114" font-family="Inter, Arial" font-size="11" fill="#334155" text-anchor="middle">Biểu hiện sinh động</text>
+        <text x="488" y="132" font-family="Inter, Arial" font-size="11" fill="#334155" text-anchor="middle">trong tư duy, làm việc,</text>
+        <text x="488" y="150" font-family="Inter, Arial" font-size="11" fill="#334155" text-anchor="middle">ứng xử, sinh hoạt</text>
+      </svg>`,
+
+      // Sơ đồ 3: 3 nhóm tiêu chí nêu gương & công tác cán bộ
+      svg_three_criteria: `<svg width="560" height="175" viewBox="0 0 560 175" style="background:#fff; border:1px solid #fecaca; border-radius:8px; max-width:100%; height:auto;">
+        <rect x="95" y="10" width="370" height="30" rx="6" fill="#991b1b"/>
+        <text x="280" y="30" font-family="Inter, Arial" font-size="12.5" font-weight="700" fill="#fef08a" text-anchor="middle">NÊU GƯƠNG – PHƯƠNG THỨC LÃNH ĐẠO QUAN TRỌNG</text>
+        <!-- 3 nhóm tiêu chí -->
+        <rect x="15" y="54" width="168" height="68" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+        <text x="99" y="75" font-family="Inter, Arial" font-size="12" font-weight="700" fill="#9a3412" text-anchor="middle">Nhóm tiêu chí 1</text>
+        <text x="99" y="94" font-family="Inter, Arial" font-size="11" fill="#334155" text-anchor="middle">Bản lĩnh chính trị, tư duy đổi mới</text>
+        <text x="99" y="110" font-family="Inter, Arial" font-size="11" fill="#334155" text-anchor="middle">&amp; năng lực tổ chức thực hiện</text>
+
+        <rect x="196" y="54" width="168" height="68" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+        <text x="280" y="75" font-family="Inter, Arial" font-size="12" font-weight="700" fill="#991b1b" text-anchor="middle">Nhóm tiêu chí 2</text>
+        <text x="280" y="96" font-family="Inter, Arial" font-size="11" fill="#334155" text-anchor="middle">Đạo đức công vụ</text>
+        <text x="280" y="112" font-family="Inter, Arial" font-size="11" fill="#334155" text-anchor="middle">và kỷ luật thực thi</text>
+
+        <rect x="377" y="54" width="168" height="68" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+        <text x="461" y="75" font-family="Inter, Arial" font-size="12" font-weight="700" fill="#065f46" text-anchor="middle">Nhóm tiêu chí 3</text>
+        <text x="461" y="96" font-family="Inter, Arial" font-size="11" fill="#334155" text-anchor="middle">Tinh thần</text>
+        <text x="461" y="112" font-family="Inter, Arial" font-size="11" fill="#334155" text-anchor="middle">phục vụ Nhân dân</text>
+
+        <!-- Thanh kết nối bên dưới -->
+        <rect x="15" y="134" width="530" height="30" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.4"/>
+        <text x="280" y="153" font-family="Inter, Arial" font-size="11.5" font-weight="700" fill="#854d0e" text-anchor="middle">Người đứng đầu công khai cam kết &rarr; Điều kiện xếp loại đảng viên &amp; quy hoạch, bổ nhiệm cán bộ</text>
+      </svg>`
+    };
+
+    // ==========================================
+    // DỮ LIỆU 20 CÂU HỎI BAO PHỦ 100% NỘI DUNG PDF (THANG 10,00 ĐIỂM)
+    // ==========================================
+    const questions = [
+      // PHẦN I: 12 CÂU TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN (0,25đ/câu = 3,00đ)
+      {
+        id: 1, part: 1, type: "single", level: "Nhận biết", skill: "1. Kế thừa chủ trương & định hướng đổi mới",
+        question: "Chỉ thị số 07-CT/TW của Bộ Chính trị được ban hành vào ngày, tháng, năm nào và kế thừa trực tiếp Chỉ thị nào trước đó?",
+        svgKey: "svg_compare",
+        options: [
+          "A. Ngày 15/5/2016, kế thừa Chỉ thị số 03-CT/TW.",
+          "B. Ngày 13/7/2026, kế thừa Chỉ thị số 05-CT/TW (ngày 15/5/2016).",
+          "C. Ngày 19/5/2026, kế thừa Kết luận số 01-KL/TW.",
+          "D. Ngày 13/7/2025, kế thừa Chỉ thị số 05-CT/TW (ngày 15/5/2016)."
+        ],
+        correctAnswer: 1,
+        explanation: "Chỉ thị số 07-CT/TW được Bộ Chính trị ban hành ngày <strong>13/7/2026</strong>, thể hiện rõ sự kế thừa <strong>Chỉ thị số 05-CT/TW ngày 15/5/2016</strong> và bổ sung nhiều nội dung mới phù hợp với giai đoạn phát triển mới.",
+        reviewHint: "Ghi nhớ hai mốc thời gian chuẩn: Chỉ thị 05-CT/TW (15/5/2016) và Chỉ thị 07-CT/TW (13/7/2026)."
+      },
+      {
+        id: 2, part: 1, type: "single", level: "Nhận biết", skill: "1. Kế thừa chủ trương & định hướng đổi mới",
+        question: "Định hướng đổi mới khái quát của Chỉ thị số 07-CT/TW so với Chỉ thị số 05-CT/TW nhấn mạnh sự chuyển biến nào sau đây?",
+        options: [
+          "A. Chuyển từ “nghiên cứu – tuyên truyền” sang “kiểm tra – xử lí”.",
+          "B. Chuyển từ “học tập – làm theo và nêu gương” sang “học tập – thực hành – nêu gương”, đồng thời bổ sung “phương pháp Hồ Chí Minh”.",
+          "C. Chuyển từ “làm theo tự giác” sang “đăng ký cam kết hành chính”.",
+          "D. Chuyển từ “học tập đạo đức, phong cách” sang chỉ tập trung “học tập phương pháp công tác”."
+        ],
+        correctAnswer: 1,
+        explanation: "Chỉ thị số 07-CT/TW nâng tầm việc học tập theo Bác theo hướng chuyển từ <em>“học tập - làm theo và nêu gương”</em> sang <em>“học tập - thực hành - nêu gương”</em>, đồng thời bổ sung việc học tập và thực hành <em>“phương pháp Hồ Chí Minh”</em>.",
+        reviewHint: "Nắm chắc hai điểm nhấn cốt lõi: thay “làm theo” bằng “thực hành” và bổ sung thành tố “phương pháp Hồ Chí Minh”."
+      },
+      {
+        id: 3, part: 1, type: "single", level: "Thông hiểu", skill: "2. Bổ sung phương pháp Hồ Chí Minh",
+        question: "Trong mối quan hệ gắn bó hữu cơ, thống nhất giữa bốn thành tố (Tư tưởng, Đạo đức, Phương pháp, Phong cách Hồ Chí Minh), thành tố <strong>Phương pháp</strong> có vai trò gì?",
+        svgKey: "svg_four_pillars",
+        options: [
+          "A. Định hướng nhận thức và hành động.",
+          "B. Là nền tảng giá trị của người cách mạng.",
+          "C. Thể hiện cách thức nhận thức, tổ chức và giải quyết công việc.",
+          "D. Là sự biểu hiện sinh động trong tư duy, làm việc, ứng xử và sinh hoạt."
+        ],
+        correctAnswer: 2,
+        explanation: "Theo mục 2 (trang 2 tài liệu): <em>Tư tưởng</em> định hướng nhận thức và hành động; <em>Đạo đức</em> là nền tảng giá trị của người cách mạng; <em>Phương pháp</em> thể hiện cách thức nhận thức, tổ chức và giải quyết công việc; <em>Phong cách</em> là biểu hiện sinh động trong tư duy, làm việc, ứng xử và sinh hoạt.",
+        reviewHint: "Phân biệt chính xác chức năng của từng thành tố trong 4 thành tố hữu cơ."
+      },
+      {
+        id: 4, part: 1, type: "single", level: "Thông hiểu", skill: "2. Bổ sung phương pháp Hồ Chí Minh",
+        question: "Việc học tập, thực hành đồng bộ bốn thành tố (tư tưởng, đạo đức, phương pháp, phong cách Hồ Chí Minh) góp phần khắc phục hạn chế nào sau đây?",
+        options: [
+          "A. Khắc phục cách tiếp cận phiến diện, tách rời giữa nhận thức với hành động, giữa phẩm chất với năng lực và giữa lý luận với thực tiễn.",
+          "B. Giảm bớt số buổi sinh hoạt chuyên đề thường kỳ tại các chi bộ cơ sở.",
+          "C. Thay thế hoàn toàn công tác kiểm tra, giám sát trong tổ chức đảng.",
+          "D. Chỉ tập trung rèn luyện phẩm chất đạo đức mà không cần chú trọng năng lực tổ chức."
+        ],
+        correctAnswer: 0,
+        explanation: "Học tập, thực hành đồng bộ 4 thành tố giúp khắc phục cách tiếp cận phiến diện, tách rời giữa nhận thức với hành động, giữa phẩm chất với năng lực và giữa lý luận với thực tiễn.",
+        reviewHint: "Học theo Bác trong giai đoạn mới phải gắn kết chặt chẽ phẩm chất với năng lực, lý luận với thực tiễn."
+      },
+      {
+        id: 5, part: 1, type: "single", level: "Thông hiểu", skill: "3. Chuyển mạnh sang thực hành thường xuyên",
+        question: "Theo Điểm mới số 3 của Chỉ thị số 07-CT/TW, yêu cầu chuyển mạnh việc học tập và làm theo sang <strong>thực hành thường xuyên, tự giác, thiết thực</strong> phải được thể hiện ở cán bộ, đảng viên bằng những biểu hiện cụ thể nào?",
+        options: [
+          "A. Chỉ cần viết bản thu hoạch và bản đăng ký học tập dài, đầy đủ hình thức.",
+          "B. Bản lĩnh và tư duy đổi mới; tinh thần dám nghĩ, dám làm, dám chịu trách nhiệm vì lợi ích chung; khả năng tháo gỡ điểm nghẽn, nút thắt và thái độ phục vụ Nhân dân.",
+          "C. Giữ nguyên nề nếp làm việc cũ để tránh rủi ro và sai sót.",
+          "D. Chỉ yêu cầu thực hiện đối với cán bộ lãnh đạo cấp tỉnh trở lên."
+        ],
+        correctAnswer: 1,
+        explanation: "Chỉ thị 07-CT/TW yêu cầu sự thống nhất giữa học và hành, thể hiện bằng bản lĩnh và tư duy đổi mới, tinh thần dám nghĩ, dám làm, dám chịu trách nhiệm vì lợi ích chung; khả năng tháo gỡ điểm nghẽn, nút thắt; chuyển biến trong đạo đức công vụ và thái độ phục vụ Nhân dân.",
+        reviewHint: "Từ khóa trọng tâm của Mục 3: “dám nghĩ, dám làm, dám chịu trách nhiệm vì lợi ích chung” và “tháo gỡ điểm nghẽn, nút thắt”."
+      },
+      {
+        id: 6, part: 1, type: "single", level: "Nhận biết", skill: "4. Đổi mới kiểm tra, giám sát & thước đo đánh giá",
+        question: "Theo Điểm mới số 4 của Chỉ thị số 07-CT/TW, những yếu tố nào được lấy làm <strong>thước đo</strong> đánh giá kết quả học tập, thực hành theo Bác?",
+        options: [
+          "A. Số lượng văn bản triển khai và số buổi hội nghị đã tổ chức.",
+          "B. Tỉ lệ đảng viên tham gia đăng ký kế hoạch đầu năm.",
+          "C. Sản phẩm, chất lượng, hiệu quả công việc và sự hài lòng của Nhân dân, doanh nghiệp.",
+          "D. Số lượng khẩu hiệu, panô tuyên truyền tại trụ sở cơ quan, đơn vị."
+        ],
+        correctAnswer: 2,
+        explanation: "Chỉ thị số 07-CT/TW đặt trọng tâm vào kết quả thực tế, lấy <strong>sản phẩm, chất lượng, hiệu quả công việc và sự hài lòng của Nhân dân, doanh nghiệp</strong> làm thước đo, qua đó khắc phục bệnh hình thức.",
+        reviewHint: "Thước đo đánh giá mang tính thực chất: sản phẩm + chất lượng + hiệu quả + sự hài lòng của Nhân dân, doanh nghiệp."
+      },
+      {
+        id: 7, part: 1, type: "single", level: "Thông hiểu", skill: "4. Đổi mới kiểm tra, giám sát & thước đo đánh giá",
+        question: "Về công tác kiểm tra, giám sát, Chỉ thị số 07-CT/TW yêu cầu chuyển mạnh trọng tâm theo hướng nào?",
+        options: [
+          "A. Từ kiểm tra đột xuất sang kiểm tra định kỳ cuối nhiệm kỳ.",
+          "B. Từ xây dựng kế hoạch, đăng ký sang kiểm tra, giám sát kết quả thực hiện.",
+          "C. Từ tự kiểm tra nội bộ sang hoàn toàn giao cho các cơ quan bên ngoài.",
+          "D. Từ giám sát tập thể sang chỉ kiểm tra hồ sơ cá nhân."
+        ],
+        correctAnswer: 1,
+        explanation: "Chỉ thị yêu cầu chuyển mạnh trọng tâm kiểm tra, giám sát từ <em>xây dựng kế hoạch, đăng ký</em> sang <em>kiểm tra, giám sát kết quả thực hiện</em>; kết hợp ứng dụng công nghệ số và phát huy vai trò giám sát của MTTQ, các tổ chức chính trị – xã hội, báo chí và Nhân dân.",
+        reviewHint: "Chú ý cặp đối lập: từ “xây dựng kế hoạch, đăng ký” chuyển sang “kiểm tra, giám sát kết quả thực hiện”."
+      },
+      {
+        id: 8, part: 1, type: "single", level: "Nhận biết", skill: "5. Cụ thể hóa trách nhiệm nêu gương",
+        question: "Trong Điểm mới số 5 của Chỉ thị số 07-CT/TW, <strong>nêu gương</strong> được xác định với vị trí, vai trò như thế nào?",
+        svgKey: "svg_three_criteria",
+        options: [
+          "A. Là hoạt động phong trào mang tính khuyến khích tự nguyện.",
+          "B. Là một phương thức lãnh đạo quan trọng.",
+          "C. Là tiêu chí phụ khi bình xét thi đua cuối năm.",
+          "D. Là nhiệm vụ riêng của công tác tuyên giáo."
+        ],
+        correctAnswer: 1,
+        explanation: "Chỉ thị số 07-CT/TW phát triển cụ thể hơn tinh thần của Chỉ thị 05: xác định <strong>nêu gương là phương thức lãnh đạo quan trọng</strong>, gắn chặt với công tác cán bộ.",
+        reviewHint: "Ghi nhớ cụm từ: “nêu gương được xác định là phương thức lãnh đạo quan trọng”."
+      },
+      {
+        id: 9, part: 1, type: "single", level: "Thông hiểu", skill: "5. Cụ thể hóa trách nhiệm nêu gương",
+        question: "Ba nhóm tiêu chí cụ thể hóa trách nhiệm nêu gương theo Chỉ thị số 07-CT/TW gồm những nhóm nào?",
+        options: [
+          "A. (1) Bản lĩnh chính trị, tư duy đổi mới và năng lực tổ chức thực hiện; (2) Đạo đức công vụ và kỷ luật thực thi; (3) Tinh thần phục vụ Nhân dân.",
+          "B. (1) Trình độ chuyên môn; (2) Thâm niên công tác; (3) Thành tích khen thưởng.",
+          "C. (1) Tác phong sinh hoạt; (2) Công tác tuyên truyền; (3) Kỷ luật phát ngôn.",
+          "D. (1) Xây dựng kế hoạch; (2) Đăng ký cam kết; (3) Tổng kết cuối năm."
+        ],
+        correctAnswer: 0,
+        explanation: "Trách nhiệm nêu gương được cụ thể hóa thành 3 nhóm tiêu chí: (1) Bản lĩnh chính trị, tư duy đổi mới và năng lực tổ chức thực hiện; (2) Đạo đức công vụ và kỷ luật thực thi; (3) Tinh thần phục vụ Nhân dân.",
+        reviewHint: "Cả 3 nhóm tiêu chí đều kết nối chặt chẽ giữa phẩm chất, trách nhiệm và hiệu quả công việc."
+      },
+      {
+        id: 10, part: 1, type: "single", level: "Thông hiểu", skill: "5. Cụ thể hóa trách nhiệm nêu gương",
+        question: "Đối với <strong>người đứng đầu</strong>, Chỉ thị số 07-CT/TW đặt ra yêu cầu cụ thể nào về cam kết nêu gương và công tác cán bộ?",
+        options: [
+          "A. Lưu giữ cam kết cá nhân trong hồ sơ nội bộ của cấp ủy, không cần công khai.",
+          "B. Công khai cam kết cá nhân và tiêu chí nêu gương; lấy kết quả thực hiện cam kết làm điều kiện để đánh giá, xếp loại đảng viên và quy hoạch, điều động, luân chuyển, bổ nhiệm cán bộ.",
+          "C. Chỉ công khai cam kết vào cuối nhiệm kỳ để tổng kết thi đua.",
+          "D. Cam kết nêu gương chỉ dùng làm căn cứ tham khảo, không gắn với công tác quy hoạch, bổ nhiệm."
+        ],
+        correctAnswer: 1,
+        explanation: "Chỉ thị yêu cầu người đứng đầu <strong>công khai cam kết cá nhân và tiêu chí nêu gương</strong>; lấy kết quả thực hiện cam kết làm điều kiện đánh giá, xếp loại đảng viên và quy hoạch, điều động, luân chuyển, bổ nhiệm cán bộ.",
+        reviewHint: "Điểm rất mới: công khai cam kết + gắn trực tiếp vào quy trình công tác cán bộ."
+      },
+      {
+        id: 11, part: 1, type: "single", level: "Nhận biết", skill: "6. Văn hóa công vụ, đổi mới tuyên truyền & công nghệ số",
+        question: "Điểm mới số 6 của Chỉ thị số 07-CT/TW nhấn mạnh việc ứng dụng mạnh mẽ những công nghệ nào trong xây dựng hệ thống dữ liệu, học liệu số phục vụ nghiên cứu, tuyên truyền, giáo dục?",
+        options: [
+          "A. Chỉ sử dụng bản tin giấy và loa truyền thanh cơ sở.",
+          "B. Công nghệ số và trí tuệ nhân tạo (AI).",
+          "C. Chỉ sử dụng mạng nội bộ cục bộ không kết nối.",
+          "D. Các hình thức phát thanh – truyền hình truyền thống."
+        ],
+        correctAnswer: 1,
+        explanation: "Chỉ thị 07-CT/TW nhấn mạnh đổi mới công tác nghiên cứu, tuyên truyền, giáo dục; ứng dụng mạnh mẽ <strong>công nghệ số, trí tuệ nhân tạo</strong> trong xây dựng hệ thống dữ liệu, học liệu số.",
+        reviewHint: "Chú ý điểm mới thời đại số: “công nghệ số, trí tuệ nhân tạo” trong xây dựng dữ liệu, học liệu số."
+      },
+      {
+        id: 12, part: 1, type: "single", level: "Thông hiểu", skill: "6. Văn hóa công vụ, đổi mới tuyên truyền & công nghệ số",
+        question: "Trong môi trường số hiện nay, Chỉ thị số 07-CT/TW yêu cầu cán bộ, đảng viên thực hiện nội dung nào sau đây?",
+        options: [
+          "A. Hạn chế tối đa việc sử dụng không gian mạng trong mọi công việc.",
+          "B. Tăng cường kỷ luật phát ngôn, văn hóa ứng xử trên không gian mạng; chủ động lan tỏa thông tin chính thống, tích cực; đấu tranh phản bác trực diện các quan điểm sai trái, thù địch, thông tin xấu độc.",
+          "C. Chỉ chia sẻ thông tin trên trang cá nhân, không tham gia đấu tranh phản bác quan điểm sai trái.",
+          "D. Giao toàn bộ nhiệm vụ bảo vệ nền tảng tư tưởng của Đảng cho các cơ quan báo chí."
+        ],
+        correctAnswer: 1,
+        explanation: "Chỉ thị yêu cầu tăng cường kỷ luật phát ngôn, văn hóa ứng xử trên không gian mạng; chủ động lan tỏa thông tin chính thống, tích cực; bảo vệ nền tảng tư tưởng của Đảng, đấu tranh phản bác trực diện các quan điểm sai trái, thù địch, thông tin xấu độc.",
+        reviewHint: "Mỗi cán bộ, đảng viên vừa phải giữ kỷ luật phát ngôn, văn hóa ứng xử trên mạng, vừa chủ động lan tỏa điều tích cực và phản bác thông tin xấu độc."
+      },
+
+      // PHẦN II: 4 CÂU TRẮC NGHIỆM ĐÚNG SAI (Tối đa 1,00đ/câu = 4,00đ)
+      {
+        id: 13, part: 2, type: "tf", level: "Thông hiểu", skill: "1. Kế thừa chủ trương & định hướng đổi mới",
+        question: "Xét tính <strong>Đúng / Sai</strong> của các nhận định sau về sự kế thừa và phát triển của Chỉ thị số 07-CT/TW so với Chỉ thị số 05-CT/TW:",
+        svgKey: "svg_compare",
+        subQuestions: [
+          { text: "a) Chỉ thị số 07-CT/TW xác định việc học tập, thực hành theo Bác là nhiệm vụ trọng yếu, thường xuyên của cả hệ thống chính trị và mỗi cán bộ, đảng viên.", correctAnswer: "D" },
+          { text: "b) Chỉ thị số 07-CT/TW thay thế hoàn toàn các giá trị cốt lõi của Chỉ thị số 05-CT/TW bằng những quy định hoàn toàn mới không có sự kế thừa.", correctAnswer: "S" },
+          { text: "c) Việc học tập, thực hành theo Bác theo Chỉ thị 07-CT/TW gắn chặt hơn với trách nhiệm nêu gương, chất lượng, hiệu quả thực thi nhiệm vụ và kết quả phục vụ Nhân dân.", correctAnswer: "D" },
+          { text: "d) Chỉ thị số 07-CT/TW gắn việc học tập, thực hành theo Bác với xây dựng, chỉnh đốn Đảng và thực hiện nhiệm vụ chính trị.", correctAnswer: "D" }
+        ],
+        explanation: "a) ĐÚNG: Chỉ thị 07-CT/TW xác định đây là nhiệm vụ trọng yếu, thường xuyên của cả hệ thống chính trị và mỗi cán bộ, đảng viên.<br>b) SAI: Chỉ thị 07-CT/TW <strong>kế thừa nhất quán</strong> các giá trị và yêu cầu cốt lõi của Chỉ thị 05-CT/TW, đồng thời bổ sung, phát triển phù hợp với giai đoạn mới.<br>c) ĐÚNG: Gắn chặt với trách nhiệm nêu gương, chất lượng, hiệu quả thực thi nhiệm vụ và kết quả phục vụ Nhân dân.<br>d) ĐÚNG: Đề cao trách nhiệm cán bộ, đảng viên, nhất là người đứng đầu, gắn với xây dựng, chỉnh đốn Đảng và thực hiện nhiệm vụ chính trị.",
+        reviewHint: "Lưu ý tính kế thừa và phát triển liên tục trong chủ trương của Đảng qua các nhiệm kỳ."
+      },
+      {
+        id: 14, part: 2, type: "tf", level: "Thông hiểu", skill: "2. Bổ sung phương pháp Hồ Chí Minh",
+        question: "Xét tính <strong>Đúng / Sai</strong> của các nhận định sau về nội dung bổ sung <em>“phương pháp Hồ Chí Minh”</em> và mối quan hệ giữa bốn thành tố:",
+        svgKey: "svg_four_pillars",
+        subQuestions: [
+          { text: "a) Tư tưởng định hướng nhận thức và hành động; còn Phong cách là biểu hiện sinh động trong tư duy, làm việc, ứng xử và sinh hoạt.", correctAnswer: "D" },
+          { text: "b) Phương pháp Hồ Chí Minh chỉ giới hạn trong phương pháp nghiên cứu lý luận, không bao gồm phương pháp lãnh đạo và giải quyết công việc.", correctAnswer: "S" },
+          { text: "c) Nhấn mạnh phương pháp Hồ Chí Minh đòi hỏi chú trọng phương pháp làm việc khoa học, dân chủ, sâu sát thực tiễn, phát huy trí tuệ tập thể.", correctAnswer: "D" },
+          { text: "d) Thực hành theo Bác đòi hỏi sự thống nhất chặt chẽ giữa học và hành, giữa nhận thức và tổ chức thực hiện.", correctAnswer: "D" }
+        ],
+        explanation: "a) ĐÚNG: Đúng nguyên văn phân tích vai trò 4 thành tố ở trang 2.<br>b) SAI: Bổ sung “phương pháp Hồ Chí Minh” chú trọng vận dụng đầy đủ cả phương pháp nhận thức, <strong>phương pháp lãnh đạo, phương pháp công tác và phương pháp giải quyết công việc</strong> thiết thực, hiệu quả.<br>c) ĐÚNG: Làm việc khoa học, dân chủ, sâu sát thực tiễn, phát huy trí tuệ tập thể, lựa chọn giải pháp phù hợp.<br>d) ĐÚNG: Đây là yêu cầu trực tiếp trong Mục 3 về chuyển mạnh sang thực hành.",
+        reviewHint: "Phương pháp Hồ Chí Minh rất toàn diện: nhận thức – lãnh đạo – công tác – giải quyết công việc."
+      },
+      {
+        id: 15, part: 2, type: "tf", level: "Vận dụng", skill: "4. Đổi mới kiểm tra, giám sát & thước đo đánh giá",
+        question: "Xét tính <strong>Đúng / Sai</strong> của các nhận định sau về công tác kiểm tra, giám sát và trách nhiệm nêu gương theo Chỉ thị số 07-CT/TW:",
+        subQuestions: [
+          { text: "a) Đánh giá kết quả học tập, thực hành theo Bác được gắn với hiệu quả giải quyết những vấn đề nổi cộm, bức xúc và sự hài lòng của Nhân dân, doanh nghiệp.", correctAnswer: "D" },
+          { text: "b) Chỉ thị yêu cầu tăng cường ứng dụng công nghệ số trong theo dõi, kiểm tra, giám sát, đánh giá và công khai kết quả.", correctAnswer: "D" },
+          { text: "c) Công tác giám sát việc thực hiện Chỉ thị chỉ do ủy ban kiểm tra các cấp thực hiện, không cần sự tham gia của báo chí và Nhân dân.", correctAnswer: "S" },
+          { text: "d) Nêu gương phải được thể hiện bằng kết quả, sản phẩm cụ thể và bằng sự liêm chính, công tâm, khách quan, công khai, minh bạch.", correctAnswer: "D" }
+        ],
+        explanation: "a) ĐÚNG: Mục 4 nêu rõ lấy kết quả thực hiện nhiệm vụ, giải quyết vấn đề nổi cộm, bức xúc và mức độ hài lòng của Nhân dân, doanh nghiệp làm thước đo.<br>b) ĐÚNG: Tăng cường ứng dụng công nghệ số trong theo dõi, kiểm tra, giám sát, đánh giá và công khai kết quả.<br>c) SAI: Chỉ thị nhấn mạnh phát huy vai trò giám sát của <strong>Mặt trận Tổ quốc Việt Nam, các tổ chức chính trị - xã hội, báo chí và Nhân dân</strong>.<br>d) ĐÚNG: Đúng yêu cầu cụ thể hóa nêu gương ở Mục 5.",
+        reviewHint: "Kết hợp giám sát nội bộ bằng công nghệ số với giám sát xã hội của MTTQ, đoàn thể, báo chí và Nhân dân."
+      },
+      {
+        id: 16, part: 2, type: "tf", level: "Vận dụng", skill: "6. Văn hóa công vụ, đổi mới tuyên truyền & công nghệ số",
+        question: "Xét tính <strong>Đúng / Sai</strong> của các nhận định sau về xây dựng văn hóa lãnh đạo, văn hóa công vụ và đổi mới tuyên truyền, giáo dục theo Chỉ thị số 07-CT/TW:",
+        subQuestions: [
+          { text: "a) Chỉ thị gắn việc học tập, thực hành theo Bác trực tiếp với xây dựng văn hóa lãnh đạo, văn hóa công vụ, trách nhiệm thực thi công vụ và văn hóa ứng xử của cán bộ, đảng viên.", correctAnswer: "D" },
+          { text: "b) Việc học tập, thực hành theo Bác được gắn với các nhiệm vụ trọng tâm, các đột phá chiến lược của từng địa phương, cơ quan, đơn vị.", correctAnswer: "D" },
+          { text: "c) Đổi mới giáo dục theo Chỉ thị 07-CT/TW hạn chế đối thoại trực tiếp và ít chú trọng xử lý tình huống thực tiễn.", correctAnswer: "S" },
+          { text: "d) Mục tiêu tổng thể của Chỉ thị là xây dựng đội ngũ cán bộ, đảng viên có bản lĩnh chính trị, phẩm chất đạo đức, phương pháp công tác khoa học, phong cách gần dân, trọng dân, vì dân.", correctAnswer: "D" }
+        ],
+        explanation: "a) ĐÚNG: Đúng tinh thần Điểm mới số 6 (trang 3).<br>b) ĐÚNG: Gắn trực tiếp với nhiệm vụ trọng tâm và các đột phá chiến lược của địa phương, cơ quan, đơn vị.<br>c) SAI: Ngược lại, Chỉ thị yêu cầu <strong>tăng cường đối thoại, xử lý tình huống thực tiễn</strong>.<br>d) ĐÚNG: Khớp hoàn toàn với phần kết luận tổng thể ở trang 4 tài liệu.",
+        reviewHint: "Nhớ cụm phong cách tiêu biểu của người cán bộ, đảng viên ở kết luận: “gần dân, trọng dân, vì dân”."
+      },
+
+      // PHẦN III: 4 CÂU TRẮC NGHIỆM TRẢ LỜI NGẮN / ĐIỀN TỪ KHÓA (0,75đ/câu = 3,00đ)
+      {
+        id: 17, part: 3, type: "short", level: "Nhận biết", skill: "1. Kế thừa chủ trương & định hướng đổi mới",
+        question: "Bộ Chính trị ban hành Chỉ thị số 07-CT/TW vào ngày 13 tháng 7 năm bao nhiêu? <em>(Nhập 4 chữ số của năm)</em>",
+        correctAnswer: "2026",
+        acceptedAnswers: ["2026"],
+        explanation: "Chỉ thị số 07-CT/TW của Bộ Chính trị được ban hành ngày <strong>13/7/2026</strong>, sau đúng 10 năm triển khai Chỉ thị số 05-CT/TW (15/5/2016).",
+        reviewHint: "Kiểm tra dòng đầu tiên trang 1 của tài liệu Thông tin Sinh hoạt Chi bộ số 12/2026."
+      },
+      {
+        id: 18, part: 3, type: "short", level: "Thông hiểu", skill: "2. Bổ sung phương pháp Hồ Chí Minh",
+        question: "Trong bốn thành tố gắn bó hữu cơ (Tư tưởng, Đạo đức, Phương pháp, Phong cách Hồ Chí Minh), thành tố nào được tài liệu xác định là <strong>“nền tảng giá trị của người cách mạng”</strong>? <em>(Nhập 2 tiếng, có dấu hoặc không dấu đều được)</em>",
+        correctAnswer: "Đạo đức",
+        acceptedAnswers: ["đạo đức", "dao duc", "đạođức", "daoduc"],
+        explanation: "Theo Mục 2 (trang 2): <em>“Tư tưởng định hướng nhận thức và hành động; <strong>đạo đức</strong> là nền tảng giá trị của người cách mạng; phương pháp thể hiện cách thức nhận thức, tổ chức và giải quyết công việc; phong cách là sự biểu hiện sinh động trong tư duy, làm việc, ứng xử và sinh hoạt.”</em>",
+        reviewHint: "Đọc lại sơ đồ mối quan hệ hữu cơ của 4 thành tố."
+      },
+      {
+        id: 19, part: 3, type: "short", level: "Thông hiểu", skill: "4. Đổi mới kiểm tra, giám sát & thước đo đánh giá",
+        question: "Chỉ thị số 07-CT/TW yêu cầu lấy sản phẩm, chất lượng, hiệu quả công việc và sự hài lòng của <strong>Nhân dân</strong> và đối tượng nào nữa làm thước đo đánh giá? <em>(Nhập cụm từ 2 tiếng, có dấu hoặc không dấu đều được)</em>",
+        correctAnswer: "Doanh nghiệp",
+        acceptedAnswers: ["doanh nghiệp", "doanh nghiep", "doanhnghiệp", "doanhnghiep"],
+        explanation: "Mục 4 (trang 2) khẳng định rõ: <em>“lấy sản phẩm, chất lượng, hiệu quả công việc và sự hài lòng của Nhân dân, <strong>doanh nghiệp</strong> làm thước đo”</em>.",
+        reviewHint: "Điểm mở rộng sát thực tiễn phát triển kinh tế – xã hội: sự hài lòng của cả Nhân dân và doanh nghiệp."
+      },
+      {
+        id: 20, part: 3, type: "short", level: "Nhận biết", skill: "6. Văn hóa công vụ, đổi mới tuyên truyền & công nghệ số",
+        question: "Ở phần kết luận tổng thể (trang 4), việc học tập, thực hành theo Bác theo Chỉ thị số 07-CT/TW hướng tới xây dựng đội ngũ cán bộ, đảng viên có phong cách <em>“gần dân, trọng dân, .........”</em>. Hãy điền cụm từ gồm 2 tiếng còn thiếu vào chỗ trống <em>(có dấu hoặc không dấu đều được)</em>.",
+        correctAnswer: "Vì dân",
+        acceptedAnswers: ["vì dân", "vi dan", "vìdân", "vidan"],
+        explanation: "Phần tổng kết (trang 4) nhấn mạnh xây dựng đội ngũ cán bộ, đảng viên có bản lĩnh chính trị, phẩm chất đạo đức, phương pháp công tác khoa học, phong cách <strong>“gần dân, trọng dân, vì dân”</strong>.",
+        reviewHint: "Cụm từ quen thuộc về phong cách quần chúng của Bác: gần dân – trọng dân – vì dân."
+      }
+    ];
+
+    let quizUserInfo = { hoTen: "", lop: "", stt: "" };
+    let currentQuestionIndex = 0;
+    let userAnswers = {}; 
+    let timeRemaining = 20 * 60; 
+    let timerInterval = null;
+    let totalScore = 10;
+    let finalQuizScore = 0;
+
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const quizInterface = document.getElementById('quiz-interface');
+    const resultsScreen = document.getElementById('results-screen');
+    const startBtn = document.getElementById('start-btn');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const submitBtn = document.getElementById('submit-btn');
+    const timerDisplay = document.getElementById('timer');
+    const questionGrid = document.getElementById('question-grid');
+    const answersContainer = document.getElementById('answers-container');
+    const progressTextQuiz = document.getElementById('progress-text-quiz');
+    const progressPercentQuiz = document.getElementById('progress-percent-quiz');
+    const progressBarQuiz = document.getElementById('progress-bar-quiz');
+    const timeLimitSlider = document.getElementById('time-limit');
+    const sliderValDisp = document.getElementById('slider-val');
+    const sectionHeader = document.getElementById('section-header');
+
+    timeLimitSlider.addEventListener('input', (e) => {
+      sliderValDisp.innerText = e.target.value + " phút";
+      timeRemaining = parseInt(e.target.value) * 60;
+    });
+
+    startBtn.addEventListener('click', () => {
+      const nameInput = document.getElementById('student-name').value.trim();
+      const classInput = document.getElementById('student-class').value.trim();
+      const sttInput = document.getElementById('student-stt').value.trim();
+
+      if (!nameInput || !classInput) {
+        showNotice("Thiếu thông tin tham gia", "Xin đồng chí vui lòng nhập đầy đủ Họ và tên cùng Chi bộ / Đơn vị công tác trước khi bắt đầu!");
+        return;
+      }
+
+      quizUserInfo.hoTen = nameInput;
+      quizUserInfo.lop = classInput;
+      quizUserInfo.stt = sttInput;
+
+      document.getElementById('disp-name').innerText = quizUserInfo.hoTen;
+      document.getElementById('disp-class').innerText = quizUserInfo.lop;
+      document.getElementById('disp-stt').innerText = quizUserInfo.stt || "Không có";
+      document.getElementById('profile-display').style.display = 'flex';
+
+      welcomeScreen.style.display = 'none';
+      quizInterface.style.display = 'block';
+
+      const mins = Math.floor(timeRemaining / 60);
+      const secs = timeRemaining % 60;
+      timerDisplay.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+      buildQuestionGrid();
+      renderQuestion(0);
+      startTimer();
+    });
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeRemaining--;
+        if (timeRemaining <= 0) {
+          clearInterval(timerInterval);
+          timerDisplay.innerText = "Hết giờ!";
+          showNotice("Hết thời gian thực hiện", "Đã hết thời gian quy định! Hệ thống sẽ tổng hợp và chấm điểm bài làm ngay bây giờ.", () => {
+            autoSubmit();
+          });
+        } else {
+          const mins = Math.floor(timeRemaining / 60);
+          const secs = timeRemaining % 60;
+          timerDisplay.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+      }, 1000);
+    }
+
+    function buildQuestionGrid() {
+      questionGrid.innerHTML = "";
+      questions.forEach((q, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'grid-btn';
+        btn.id = `grid-btn-${index}`;
+        btn.innerText = q.id;
+        btn.addEventListener('click', () => {
+          saveCurrentAnswerState();
+          renderQuestion(index);
+        });
+        questionGrid.appendChild(btn);
+      });
+    }
+
+    function renderQuestion(index) {
+      currentQuestionIndex = index;
+      const q = questions[index];
+
+      document.querySelectorAll('.grid-btn').forEach(btn => btn.classList.remove('current'));
+      const currentBtn = document.getElementById(`grid-btn-${index}`);
+      if (currentBtn) currentBtn.classList.add('current');
+
+      let partLabel = "";
+      if (q.part === 1) {
+          sectionHeader.innerText = "PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN (12 CÂU – 3,0Đ)";
+          partLabel = `Câu ${q.id}`;
+      } else if (q.part === 2) {
+          sectionHeader.innerText = "PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI (4 CÂU – 4,0Đ)";
+          partLabel = `Câu ${q.id} (Phần II – Câu ${q.id - 12})`;
+      } else if (q.part === 3) {
+          sectionHeader.innerText = "PHẦN III. TRẢ LỜI NGẮN – ĐIỀN TỪ KHÓA (4 CÂU – 3,0Đ)";
+          partLabel = `Câu ${q.id} (Phần III – Câu ${q.id - 16})`;
+      }
+      sectionHeader.style.display = "inline-block";
+
+      document.getElementById('question-header').innerHTML = `${partLabel} [${q.level}] – ${q.skill}`;
+      document.getElementById('question-text').innerHTML = q.question;
+
+      const imageDiv = document.getElementById('question-image');
+      if (q.svgKey && svgDatabase[q.svgKey]) {
+        imageDiv.innerHTML = svgDatabase[q.svgKey];
+        imageDiv.style.display = 'block';
+      } else {
+        imageDiv.innerHTML = "";
+        imageDiv.style.display = 'none';
+      }
+
+      answersContainer.innerHTML = "";
+
+      if (q.type === "single") {
+        const ul = document.createElement('ul');
+        ul.className = 'options-list';
+        
+        q.options.forEach((opt, optIdx) => {
+          const li = document.createElement('li');
+          li.className = 'option-item';
+          if (userAnswers[q.id] === optIdx) { li.classList.add('selected'); }
+          
+          li.innerHTML = `
+            <input type="radio" name="q-${q.id}" id="opt-${optIdx}" ${userAnswers[q.id] === optIdx ? 'checked' : ''}>
+            <label for="opt-${optIdx}" style="cursor: pointer; width: 100%; display: block;">${opt}</label>
+          `;
+          
+          li.addEventListener('click', () => {
+            userAnswers[q.id] = optIdx;
+            document.querySelectorAll('.option-item').forEach(item => item.classList.remove('selected'));
+            li.classList.add('selected');
+            li.querySelector('input').checked = true;
+            updateQuizProgress();
+          });
+          
+          ul.appendChild(li);
+        });
+        answersContainer.appendChild(ul);
+
+      } else if (q.type === "tf") {
+        const table = document.createElement('table');
+        table.className = 'tf-table';
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th>Nội dung nhận định</th>
+              <th>Lựa chọn</th>
+            </tr>
+          </thead>
+          <tbody id="tf-rows"></tbody>
+        `;
+        
+        const tbody = table.querySelector('#tf-rows');
+        q.subQuestions.forEach((subQ, subIdx) => {
+          const tr = document.createElement('tr');
+          const ansVal = userAnswers[q.id] ? userAnswers[q.id][subIdx] : null;
+
+          tr.innerHTML = `
+            <td class="statement">${subQ.text}</td>
+            <td>
+              <span class="tf-btn true-btn ${ansVal === 'D' ? 'active' : ''}" data-sub="${subIdx}" data-val="D">Đúng</span>
+              <span class="tf-btn false-btn ${ansVal === 'S' ? 'active' : ''}" data-sub="${subIdx}" data-val="S">Sai</span>
+            </td>
+          `;
+
+          tr.querySelectorAll('.tf-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (!userAnswers[q.id]) { userAnswers[q.id] = {}; }
+              const sIdx = parseInt(btn.getAttribute('data-sub'));
+              const val = btn.getAttribute('data-val');
+
+              tr.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+              btn.classList.add('active');
+              userAnswers[q.id][sIdx] = val;
+
+              updateQuizProgress();
+            });
+          });
+
+          tbody.appendChild(tr);
+        });
+        answersContainer.appendChild(table);
+
+      } else if (q.type === "short") {
+        const value = userAnswers[q.id] || "";
+        const div = document.createElement('div');
+        div.className = 'short-answer-container';
+        div.innerHTML = `
+          <p style="font-size: 14.5px; margin-bottom: 8px; font-weight: 700; color: var(--primary-color);">Nhập đáp án của đồng chí (có dấu hoặc không dấu đều được):</p>
+          <input type="text" class="short-answer-input" id="short-input-${q.id}" value="${value}" placeholder="Nhập câu trả lời...">
+        `;
+        
+        const input = div.querySelector('input');
+        input.addEventListener('input', (e) => {
+          userAnswers[q.id] = e.target.value.trim();
+          updateQuizProgress();
+        });
+
+        answersContainer.appendChild(div);
+      }
+
+      prevBtn.disabled = index === 0;
+      prevBtn.style.opacity = index === 0 ? "0.5" : "1";
+      
+      if (index === questions.length - 1) {
+        nextBtn.innerText = "Kiểm tra phiếu & Nộp bài";
+        nextBtn.style.backgroundColor = '#ca8a04';
+      } else {
+        nextBtn.innerText = "Câu tiếp theo →";
+        nextBtn.style.backgroundColor = "";
+      }
+    }
+
+    function saveCurrentAnswerState() {
+      const q = questions[currentQuestionIndex];
+      if (q.type === "short") {
+        const input = document.getElementById(`short-input-${q.id}`);
+        if (input) { userAnswers[q.id] = input.value.trim(); }
+      }
+    }
+
+    function updateQuizProgress() {
+      let completedCount = 0;
+      questions.forEach((q, index) => {
+        const btn = document.getElementById(`grid-btn-${index}`);
+        let answered = false;
+
+        if (q.type === "single" && userAnswers[q.id] !== undefined) {
+          answered = true;
+        } else if (q.type === "tf" && userAnswers[q.id] && Object.keys(userAnswers[q.id]).length === 4) {
+          answered = true;
+        } else if (q.type === "short" && userAnswers[q.id] !== undefined && userAnswers[q.id] !== "") {
+          answered = true;
+        }
+
+        if (answered) {
+          completedCount++;
+          if (btn) btn.classList.add('answered');
+        } else {
+          if (btn) btn.classList.remove('answered');
+        }
+      });
+
+      const percent = Math.round((completedCount / questions.length) * 100);
+      progressTextQuiz.innerText = `${completedCount}/${questions.length}`;
+      progressPercentQuiz.innerText = `${percent}%`;
+      progressBarQuiz.style.width = `${percent}%`;
+    }
+
+    nextBtn.addEventListener('click', () => {
+      saveCurrentAnswerState();
+      if (currentQuestionIndex < questions.length - 1) { renderQuestion(currentQuestionIndex + 1); } 
+      else { triggerSubmitConfirm(); }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      saveCurrentAnswerState();
+      if (currentQuestionIndex > 0) { renderQuestion(currentQuestionIndex - 1); }
+    });
+
+    submitBtn.addEventListener('click', () => {
+      saveCurrentAnswerState();
+      triggerSubmitConfirm();
+    });
+
+    function triggerSubmitConfirm() {
+      let missed = [];
+      questions.forEach(q => {
+        if (q.type === "single" && userAnswers[q.id] === undefined) { missed.push(q.id); } 
+        else if (q.type === "tf" && (!userAnswers[q.id] || Object.keys(userAnswers[q.id]).length < 4)) { missed.push(q.id); } 
+        else if (q.type === "short" && (!userAnswers[q.id] || userAnswers[q.id] === "")) { missed.push(q.id); }
+      });
+
+      let msg = "Đồng chí có chắc chắn muốn nộp bài để hệ thống chấm điểm và hiển thị đáp án chi tiết?";
+      if (missed.length > 0) {
+        msg = `Còn các câu chưa hoàn thành đầy đủ: ${missed.join(', ')}.\n\nĐồng chí vẫn muốn nộp bài ngay chứ?`;
+      }
+
+      showConfirm("Xác nhận nộp bài", msg, () => { autoSubmit(); });
+    }
+
+    function autoSubmit() {
+      clearInterval(timerInterval);
+      calculateScore();
+      submitResult();
+      displayResults();
+    }
+
+    // CHẤM ĐIỂM CHUẨN THANG 10,00 (20 CÂU):
+    // Phần I (12 câu): 0,25đ/câu = 3,00đ
+    // Phần II (4 câu Đ/S): 1 ý = 0,1đ | 2 ý = 0,25đ | 3 ý = 0,5đ | 4 ý = 1,0đ = 4,00đ
+    // Phần III (4 câu TLN): 0,75đ/câu = 3,00đ
+    function calculateScore() {
+      finalQuizScore = 0;
+      
+      questions.forEach(q => {
+        q.isCorrect = false; 
+        
+        if (q.type === "single") {
+          if (userAnswers[q.id] === q.correctAnswer) {
+            finalQuizScore += 0.25;
+            q.isCorrect = true;
+          }
+        } else if (q.type === "tf") {
+          let correctSubsCount = 0;
+          const answers = userAnswers[q.id] || {};
+          
+          q.subQuestions.forEach((subQ, idx) => {
+            if (answers[idx] === subQ.correctAnswer) { correctSubsCount++; }
+          });
+
+          q.correctSubsCount = correctSubsCount; 
+          
+          if (correctSubsCount === 1) { finalQuizScore += 0.1; } 
+          else if (correctSubsCount === 2) { finalQuizScore += 0.25; } 
+          else if (correctSubsCount === 3) { finalQuizScore += 0.5; } 
+          else if (correctSubsCount === 4) { finalQuizScore += 1.0; q.isCorrect = true; }
+        } else if (q.type === "short") {
+          const uRaw = normalizeText(userAnswers[q.id]);
+          const uNoSpace = uRaw.replace(/\s+/g, '');
+          const accepted = (q.acceptedAnswers || [q.correctAnswer]).map(a => normalizeText(a));
+          
+          if ((accepted.includes(uRaw) || accepted.includes(uNoSpace)) && uRaw !== "") {
+            finalQuizScore += 0.75;
+            q.isCorrect = true;
+          }
+        }
+      });
+
+      finalQuizScore = Math.round(finalQuizScore * 100) / 100;
+    }
+
+    function submitResult() {
+      const timestamp = new Date().toLocaleString("vi-VN");
+      const payload = {
+        timestamp: timestamp,
+        hoTen: quizUserInfo.hoTen || "Không có",
+        lop: quizUserInfo.lop || "Không có",
+        stt: quizUserInfo.stt || "",
+        diem: finalQuizScore,
+        tongDiem: totalScore,
+        tenGame: "SINH HOAT CHI BO SO 12/2026 - CHI THI 07-CT/TW"
+      };
+
+      const url = "https://script.google.com/macros/s/AKfycbxKGYC7AKG9TBL7EOqO_VB5hXV2-JYvzA2u2VG-g2z7Zg57KodaOMeseM1LS6vh4K08Ng/exec";
+
+      fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(() => {
+        console.log("Đã đồng bộ kết quả lên Google Sheet!");
+      }).catch((err) => {
+        console.error("Lỗi đồng bộ Google Sheet:", err);
+      });
+    }
+
+    function displayResults() {
+      quizInterface.style.display = 'none';
+      document.getElementById('profile-display').style.display = 'none';
+      resultsScreen.style.display = 'block';
+
+      document.getElementById('score').innerText = finalQuizScore.toFixed(2);
+      document.getElementById('res-name').innerText = quizUserInfo.hoTen;
+      document.getElementById('res-class').innerText = quizUserInfo.lop;
+
+      let completedCount = 0;
+      let completelyCorrectCount = 0;
+      questions.forEach(q => {
+        if (q.type === "single" && userAnswers[q.id] !== undefined) completedCount++;
+        else if (q.type === "tf" && userAnswers[q.id] && Object.keys(userAnswers[q.id]).length > 0) completedCount++;
+        else if (q.type === "short" && userAnswers[q.id] !== undefined && userAnswers[q.id] !== "") completedCount++;
+        if (q.isCorrect) completelyCorrectCount++;
+      });
+
+      document.getElementById('res-answered').innerText = `${completedCount} / ${questions.length} câu`;
+      const accuracy = Math.round((completelyCorrectCount / questions.length) * 100);
+      document.getElementById('res-accuracy').innerText = `${accuracy}%`;
+
+      let rating = "";
+      if (finalQuizScore >= 9) { rating = "Xuất sắc – Nắm rất vững Chỉ thị 07-CT/TW!"; } 
+      else if (finalQuizScore >= 7) { rating = "Khá – Tốt (Nắm chắc các điểm mới trọng tâm)"; } 
+      else if (finalQuizScore >= 5) { rating = "Đạt yêu cầu (Nên đọc kỹ lại các trích dẫn bên dưới)"; } 
+      else { rating = "Cần nghiên cứu kỹ lại tài liệu Thông tin Sinh hoạt Chi bộ"; }
+      document.getElementById('rating').innerText = `Đánh giá: ${rating}`;
+
+      const skillsAnalysis = {};
+      questions.forEach(q => {
+        if (!skillsAnalysis[q.skill]) { skillsAnalysis[q.skill] = { total: 0, correct: 0 }; }
+        skillsAnalysis[q.skill].total++;
+        if (q.isCorrect) { skillsAnalysis[q.skill].correct++; }
+      });
+
+      const listContainer = document.getElementById('analysis-list');
+      listContainer.innerHTML = "";
+      
+      let weakestSkill = "";
+      let minAcc = 1.0;
+      const weakSkillsList = [];
+
+      for (const [skillName, stats] of Object.entries(skillsAnalysis)) {
+        const acc = stats.correct / stats.total;
+        const isWeak = acc < 0.6;
+        if (isWeak) weakSkillsList.push(skillName);
+        if (acc < minAcc) { minAcc = acc; weakestSkill = skillName; }
+
+        const item = document.createElement('div');
+        item.className = `analysis-item ${isWeak ? 'weak' : 'strong'}`;
+        item.innerHTML = `
+          <span>${skillName}</span>
+          <span>Đúng ${stats.correct}/${stats.total} câu (${Math.round(acc*100)}%) ${isWeak ? '(&darr; Cần đọc lại)' : '(&check; Nắm vững)'}</span>
+        `;
+        listContainer.appendChild(item);
+      }
+
+      const tipsContent = document.getElementById('tips-content');
+      if (weakSkillsList.length > 0) {
+        tipsContent.innerHTML = `
+          <p>Qua kết quả tìm hiểu chuyên đề, đồng chí nên đọc kỹ hơn các nội dung sau trong tài liệu Sinh hoạt Chi bộ số 12/2026:</p>
+          <ul style="margin: 8px 0 12px 20px; font-weight: bold; color: var(--danger-color);">
+            ${weakSkillsList.map(s => `<li>- ${s}</li>`).join('')}
+          </ul>
+          <p><b>Gợi ý vận dụng:</b> Chú trọng liên hệ mục <i>${weakestSkill}</i> vào bản cam kết tu dưỡng, rèn luyện và thực thi nhiệm vụ tại Chi bộ, cơ quan, đơn vị.</p>
+        `;
+      } else {
+        tipsContent.innerHTML = `
+          <p style="color: var(--success-color); font-weight: bold;">&check; Rất xuất sắc! Đồng chí đã nắm vững trọn vẹn 6 điểm mới cốt lõi của Chỉ thị số 07-CT/TW so với Chỉ thị số 05-CT/TW.</p>
+          <p style="margin-top: 5px;">Kính chúc đồng chí vận dụng hiệu quả tinh thần “học tập – thực hành – nêu gương” vào công tác chuyên môn và sinh hoạt Chi bộ!</p>
+        `;
+      }
+
+      buildDetailedReview();
+    }
+
+    function buildDetailedReview() {
+      const container = document.getElementById('review-cards-container');
+      container.innerHTML = "";
+
+      questions.forEach((q) => {
+        const card = document.createElement('div');
+        const isCorrect = q.isCorrect;
+        card.className = `review-question-card ${isCorrect ? 'correct-card' : 'incorrect-card'}`;
+
+        let userAnsLabel = "";
+        if (q.type === "single") {
+          userAnsLabel = userAnswers[q.id] !== undefined ? q.options[userAnswers[q.id]] : "Chưa chọn";
+        } else if (q.type === "tf") {
+          const uTF = userAnswers[q.id] || {};
+          const parts = [];
+          q.subQuestions.forEach((sub, sIdx) => {
+            parts.push(`[Ý ${String.fromCharCode(97+sIdx)}: ${uTF[sIdx] === 'D' ? 'Đúng' : (uTF[sIdx] === 'S' ? 'Sai' : 'Chưa chọn')}]`);
+          });
+          userAnsLabel = parts.join(' ');
+        } else if (q.type === "short") {
+          userAnsLabel = userAnswers[q.id] !== undefined && userAnswers[q.id] !== "" ? userAnswers[q.id] : "Chưa trả lời";
+        }
+
+        let correctAnsLabel = "";
+        if (q.type === "single") {
+          correctAnsLabel = q.options[q.correctAnswer];
+        } else if (q.type === "tf") {
+          const parts = [];
+          q.subQuestions.forEach((sub, sIdx) => {
+            parts.push(`[Ý ${String.fromCharCode(97+sIdx)}: ${sub.correctAnswer === 'D' ? 'Đúng' : 'Sai'}]`);
+          });
+          correctAnsLabel = parts.join(' ');
+        } else if (q.type === "short") {
+          correctAnsLabel = q.correctAnswer;
+        }
+
+        let partTag = q.part === 1 ? `Câu ${q.id} (Phần I)` : (q.part === 2 ? `Câu ${q.id} (Phần II – Câu ${q.id - 12})` : `Câu ${q.id} (Phần III – Câu ${q.id - 16})`);
+
+        card.innerHTML = `
+          <span class="status-badge ${isCorrect ? 'correct' : 'incorrect'}">
+            ${isCorrect ? 'CHÍNH XÁC' : (q.type === 'tf' ? `ĐÚNG ${q.correctSubsCount}/4 Ý` : 'CHƯA ĐÚNG / BỎ TRỐNG')}
+          </span>
+          <div style="font-weight: 700; color: var(--primary-color); margin-bottom: 8px;">
+            ${partTag} [${q.level}] – ${q.skill}
+          </div>
+          <div style="font-size: 15.5px; margin-bottom: 14px;">
+            ${q.question}
+          </div>
+          
+          ${q.svgKey ? `<div style="text-align: center; margin: 10px 0;">${svgDatabase[q.svgKey]}</div>` : ''}
+
+          <div style="font-size: 14px; margin-bottom: 5px;">
+            <b>Đã chọn / nhập:</b> <span style="color: ${isCorrect ? 'var(--success-color)' : 'var(--danger-color)'}; font-weight: 700;">${userAnsLabel}</span>
+          </div>
+          <div style="font-size: 14px; margin-bottom: 12px;">
+            <b>Đáp án chuẩn:</b> <span style="color: var(--success-color); font-weight: 700;">${correctAnsLabel}</span>
+          </div>
+
+          <div class="explanation-box">
+            <b>Trích dẫn &amp; Giải thích theo tài liệu:</b><br>
+            ${q.explanation}
+          </div>
+
+          <div class="review-hint-box">
+            <b>Điểm cần ghi nhớ:</b><br>
+            ${q.reviewHint}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>
